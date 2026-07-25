@@ -22,3 +22,7 @@ _testmain.go
 *.exe
 *.test
 *.prof
+
+/.idea
+/openapi-generator-cli-*.jar
+/application-api-3.yml
