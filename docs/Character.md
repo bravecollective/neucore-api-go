@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ValidToken** | Pointer to **NullableBool** | Shows if character&#39;s default refresh token is valid or not.                         This is null if there is no refresh token (EVE SSOv1 only)                         or a valid token but without scopes (SSOv2). | [optional] 
+**ValidToken** | Pointer to **NullableBool** | Shows if character&#39;s default refresh token is valid or not. This is null if there is no refresh token (EVE SSOv1 only) or a valid token but without scopes (SSOv2). | [optional] 
 **ValidTokenTime** | Pointer to **NullableTime** | Date and time when the valid token property of the default token was last changed. | [optional] 
 **TokenLastChecked** | Pointer to **NullableTime** | Date and time when the default token was last checked. | [optional] 
 **Id** | **NullableInt64** | EVE character ID. | 

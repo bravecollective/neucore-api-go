@@ -1,22 +1,22 @@
-# \ApplicationCharactersApi
+# \ApplicationCharactersAPI
 
 All URIs are relative to *https://localhost/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CharacterListV1**](ApplicationCharactersApi.md#CharacterListV1) | **Post** /app/v1/character-list | Returns all known characters from the parameter list.
-[**CharactersBulkV1**](ApplicationCharactersApi.md#CharactersBulkV1) | **Post** /app/v1/characters | Returns all characters from multiple player accounts identified by character IDs.
-[**CharactersV1**](ApplicationCharactersApi.md#CharactersV1) | **Get** /app/v1/characters/{characterId} | Returns all characters of the player account to which the character ID belongs.
-[**CorporationCharactersV1**](ApplicationCharactersApi.md#CorporationCharactersV1) | **Get** /app/v1/corp-characters/{corporationId} | Returns a list of all known characters from the corporation.
-[**CorporationPlayersV1**](ApplicationCharactersApi.md#CorporationPlayersV1) | **Get** /app/v1/corp-players/{corporationId} | Returns a list of all players that have a character in the corporation.
-[**IncomingCharactersV1**](ApplicationCharactersApi.md#IncomingCharactersV1) | **Get** /app/v1/incoming-characters/{characterId} | Returns all characters that were moved from another account to the player account to which the                     ID belongs.
-[**MainV1**](ApplicationCharactersApi.md#MainV1) | **Get** /app/v1/main/{cid} | Returns the main character of the player account to which the character ID belongs.
-[**MainV2**](ApplicationCharactersApi.md#MainV2) | **Get** /app/v2/main/{cid} | Returns the main character of the player account to which the character ID belongs.
-[**PlayerCharactersV1**](ApplicationCharactersApi.md#PlayerCharactersV1) | **Get** /app/v1/player-chars/{playerId} | Returns all characters from the player account.
-[**PlayerV1**](ApplicationCharactersApi.md#PlayerV1) | **Get** /app/v1/player/{characterId} | Returns the player account to which the character ID belongs.
-[**PlayerWithCharactersV1**](ApplicationCharactersApi.md#PlayerWithCharactersV1) | **Get** /app/v1/player-with-characters/{characterId} | Returns the player account to which the character ID belongs with all characters.
-[**PlayersV1**](ApplicationCharactersApi.md#PlayersV1) | **Post** /app/v1/players | Returns player accounts identified by character IDs. Can contain the same player several times.
-[**RemovedCharactersV1**](ApplicationCharactersApi.md#RemovedCharactersV1) | **Get** /app/v1/removed-characters/{characterId} | Returns all characters that were removed from the player account to which the character ID                     belongs.
+[**CharacterListV1**](ApplicationCharactersAPI.md#CharacterListV1) | **Post** /app/v1/character-list | Returns all known characters from the parameter list.
+[**CharactersBulkV1**](ApplicationCharactersAPI.md#CharactersBulkV1) | **Post** /app/v1/characters | Returns all characters from multiple player accounts identified by character IDs.
+[**CharactersV1**](ApplicationCharactersAPI.md#CharactersV1) | **Get** /app/v1/characters/{characterId} | Returns all characters of the player account to which the character ID belongs.
+[**CorporationCharactersV1**](ApplicationCharactersAPI.md#CorporationCharactersV1) | **Get** /app/v1/corp-characters/{corporationId} | Returns a list of all known characters from the corporation.
+[**CorporationPlayersV1**](ApplicationCharactersAPI.md#CorporationPlayersV1) | **Get** /app/v1/corp-players/{corporationId} | Returns a list of all players that have a character in the corporation.
+[**IncomingCharactersV1**](ApplicationCharactersAPI.md#IncomingCharactersV1) | **Get** /app/v1/incoming-characters/{characterId} | Returns all characters that were moved from another account to the player account to which the ID belongs.
+[**MainV1**](ApplicationCharactersAPI.md#MainV1) | **Get** /app/v1/main/{cid} | Returns the main character of the player account to which the character ID belongs.
+[**MainV2**](ApplicationCharactersAPI.md#MainV2) | **Get** /app/v2/main/{cid} | Returns the main character of the player account to which the character ID belongs.
+[**PlayerCharactersV1**](ApplicationCharactersAPI.md#PlayerCharactersV1) | **Get** /app/v1/player-chars/{playerId} | Returns all characters from the player account.
+[**PlayerV1**](ApplicationCharactersAPI.md#PlayerV1) | **Get** /app/v1/player/{characterId} | Returns the player account to which the character ID belongs.
+[**PlayerWithCharactersV1**](ApplicationCharactersAPI.md#PlayerWithCharactersV1) | **Get** /app/v1/player-with-characters/{characterId} | Returns the player account to which the character ID belongs with all characters.
+[**PlayersV1**](ApplicationCharactersAPI.md#PlayersV1) | **Post** /app/v1/players | Returns player accounts identified by character IDs. Can contain the same player several times.
+[**RemovedCharactersV1**](ApplicationCharactersAPI.md#RemovedCharactersV1) | **Get** /app/v1/removed-characters/{characterId} | Returns all characters that were removed from the player account to which the character ID belongs.
 
 
 
@@ -34,24 +34,24 @@ Returns all known characters from the parameter list.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | Array with EVE character IDs.
+	requestBody := []int32{int32(123)} // []int32 | Array with EVE character IDs.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.CharacterListV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.CharacterListV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CharacterListV1`: []Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.CharacterListV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.CharacterListV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.CharacterListV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CharacterListV1`: []Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.CharacterListV1`: %v\n", resp)
 }
 ```
 
@@ -100,24 +100,24 @@ Returns all characters from multiple player accounts identified by character IDs
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
+	requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.CharactersBulkV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.CharactersBulkV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CharactersBulkV1`: [][]int32
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.CharactersBulkV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.CharactersBulkV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.CharactersBulkV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CharactersBulkV1`: [][]int32
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.CharactersBulkV1`: %v\n", resp)
 }
 ```
 
@@ -166,24 +166,24 @@ Returns all characters of the player account to which the character ID belongs.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    characterId := int32(56) // int32 | EVE character ID.
+	characterId := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.CharactersV1(context.Background(), characterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.CharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CharactersV1`: []Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.CharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.CharactersV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.CharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CharactersV1`: []Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.CharactersV1`: %v\n", resp)
 }
 ```
 
@@ -236,24 +236,24 @@ Returns a list of all known characters from the corporation.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    corporationId := int32(56) // int32 | EVE corporation ID.
+	corporationId := int32(56) // int32 | EVE corporation ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.CorporationCharactersV1(context.Background(), corporationId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.CorporationCharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CorporationCharactersV1`: []Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.CorporationCharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.CorporationCharactersV1(context.Background(), corporationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.CorporationCharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CorporationCharactersV1`: []Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.CorporationCharactersV1`: %v\n", resp)
 }
 ```
 
@@ -306,24 +306,24 @@ Returns a list of all players that have a character in the corporation.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    corporationId := int32(56) // int32 | EVE corporation ID.
+	corporationId := int32(56) // int32 | EVE corporation ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.CorporationPlayersV1(context.Background(), corporationId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.CorporationPlayersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CorporationPlayersV1`: []Player
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.CorporationPlayersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.CorporationPlayersV1(context.Background(), corporationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.CorporationPlayersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CorporationPlayersV1`: []Player
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.CorporationPlayersV1`: %v\n", resp)
 }
 ```
 
@@ -366,7 +366,7 @@ Name | Type | Description  | Notes
 
 > []RemovedCharacter IncomingCharactersV1(ctx, characterId).Execute()
 
-Returns all characters that were moved from another account to the player account to which the                     ID belongs.
+Returns all characters that were moved from another account to the player account to which the ID belongs.
 
 
 
@@ -376,24 +376,24 @@ Returns all characters that were moved from another account to the player accoun
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    characterId := int32(56) // int32 | EVE character ID.
+	characterId := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.IncomingCharactersV1(context.Background(), characterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.IncomingCharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `IncomingCharactersV1`: []RemovedCharacter
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.IncomingCharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.IncomingCharactersV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.IncomingCharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `IncomingCharactersV1`: []RemovedCharacter
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.IncomingCharactersV1`: %v\n", resp)
 }
 ```
 
@@ -446,24 +446,24 @@ Returns the main character of the player account to which the character ID belon
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE character ID.
+	cid := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.MainV1(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.MainV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `MainV1`: Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.MainV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.MainV1(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.MainV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MainV1`: Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.MainV1`: %v\n", resp)
 }
 ```
 
@@ -516,24 +516,24 @@ Returns the main character of the player account to which the character ID belon
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE character ID.
+	cid := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.MainV2(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.MainV2``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `MainV2`: Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.MainV2`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.MainV2(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.MainV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MainV2`: Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.MainV2`: %v\n", resp)
 }
 ```
 
@@ -586,24 +586,24 @@ Returns all characters from the player account.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    playerId := int32(56) // int32 | Player ID.
+	playerId := int32(56) // int32 | Player ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.PlayerCharactersV1(context.Background(), playerId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.PlayerCharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `PlayerCharactersV1`: []Character
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.PlayerCharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.PlayerCharactersV1(context.Background(), playerId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.PlayerCharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PlayerCharactersV1`: []Character
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.PlayerCharactersV1`: %v\n", resp)
 }
 ```
 
@@ -656,24 +656,24 @@ Returns the player account to which the character ID belongs.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    characterId := int32(56) // int32 | EVE character ID.
+	characterId := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.PlayerV1(context.Background(), characterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.PlayerV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `PlayerV1`: Player
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.PlayerV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.PlayerV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.PlayerV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PlayerV1`: Player
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.PlayerV1`: %v\n", resp)
 }
 ```
 
@@ -726,24 +726,24 @@ Returns the player account to which the character ID belongs with all characters
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    characterId := int32(56) // int32 | EVE character ID.
+	characterId := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.PlayerWithCharactersV1(context.Background(), characterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.PlayerWithCharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `PlayerWithCharactersV1`: Player
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.PlayerWithCharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.PlayerWithCharactersV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.PlayerWithCharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PlayerWithCharactersV1`: Player
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.PlayerWithCharactersV1`: %v\n", resp)
 }
 ```
 
@@ -796,24 +796,24 @@ Returns player accounts identified by character IDs. Can contain the same player
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
+	requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.PlayersV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.PlayersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `PlayersV1`: []PlayerWithCharcterId
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.PlayersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.PlayersV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.PlayersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PlayersV1`: []PlayerWithCharcterId
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.PlayersV1`: %v\n", resp)
 }
 ```
 
@@ -852,7 +852,7 @@ Name | Type | Description  | Notes
 
 > []RemovedCharacter RemovedCharactersV1(ctx, characterId).Execute()
 
-Returns all characters that were removed from the player account to which the character ID                     belongs.
+Returns all characters that were removed from the player account to which the character ID belongs.
 
 
 
@@ -862,24 +862,24 @@ Returns all characters that were removed from the player account to which the ch
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    characterId := int32(56) // int32 | EVE character ID.
+	characterId := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationCharactersApi.RemovedCharactersV1(context.Background(), characterId).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersApi.RemovedCharactersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `RemovedCharactersV1`: []RemovedCharacter
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersApi.RemovedCharactersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.RemovedCharactersV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.RemovedCharactersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemovedCharactersV1`: []RemovedCharacter
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.RemovedCharactersV1`: %v\n", resp)
 }
 ```
 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Visibility** | Pointer to **string** |  | [optional] 
 **AutoAccept** | Pointer to **bool** |  | [optional] 
 **IsDefault** | Pointer to **bool** |  | [optional] 
+**IsAutoManaged** | Pointer to **NullableBool** | API: The value of this property is not always set. | [optional] 
 
 ## Methods
 
@@ -200,6 +201,41 @@ SetIsDefault sets IsDefault field to given value.
 
 HasIsDefault returns a boolean if a field has been set.
 
+### GetIsAutoManaged
+
+`func (o *Group) GetIsAutoManaged() bool`
+
+GetIsAutoManaged returns the IsAutoManaged field if non-nil, zero value otherwise.
+
+### GetIsAutoManagedOk
+
+`func (o *Group) GetIsAutoManagedOk() (*bool, bool)`
+
+GetIsAutoManagedOk returns a tuple with the IsAutoManaged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsAutoManaged
+
+`func (o *Group) SetIsAutoManaged(v bool)`
+
+SetIsAutoManaged sets IsAutoManaged field to given value.
+
+### HasIsAutoManaged
+
+`func (o *Group) HasIsAutoManaged() bool`
+
+HasIsAutoManaged returns a boolean if a field has been set.
+
+### SetIsAutoManagedNil
+
+`func (o *Group) SetIsAutoManagedNil(b bool)`
+
+ SetIsAutoManagedNil sets the value for IsAutoManaged to be an explicit nil
+
+### UnsetIsAutoManaged
+`func (o *Group) UnsetIsAutoManaged()`
+
+UnsetIsAutoManaged ensures that no value is present for IsAutoManaged, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

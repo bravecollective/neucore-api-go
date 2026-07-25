@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Id** | **NullableInt32** |  | 
 **Name** | **string** | A name for the player.  This is the EVE character name of the current main character or of the last main character if there is currently none. | 
 **Status** | Pointer to **string** | Player account status. | [optional] 
-**Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorization. | [optional] 
+**Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorisation. | [optional] 
 **Characters** | Pointer to [**[]Character**](Character.md) |  | [optional] 
 **Groups** | Pointer to [**[]Group**](Group.md) | Group membership. | [optional] 
 **ManagerGroups** | Pointer to [**[]Group**](Group.md) | Manager of groups. | [optional] 

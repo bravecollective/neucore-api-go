@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 2.4.0
+  version: 2.14.0
 servers:
 - url: https://localhost/api
 tags:
@@ -22,7 +22,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/App'
+                $ref: "#/components/schemas/App"
           description: The app information
         "403":
           description: Not authorized.
@@ -57,7 +57,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Character'
+                $ref: "#/components/schemas/Character"
           description: The main character
         "204":
           description: No main character found.
@@ -96,7 +96,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Character'
+                $ref: "#/components/schemas/Character"
           description: The main character
         "204":
           description: No main character found.
@@ -134,7 +134,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Player'
+                $ref: "#/components/schemas/Player"
           description: "The player, only id and name properties are returned."
         "403":
           description: Not authorized.
@@ -170,7 +170,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/PlayerWithCharcterId'
+                  $ref: "#/components/schemas/PlayerWithCharcterId"
                 type: array
           description: One entry for each character ID that was provided and found.
         "400":
@@ -208,7 +208,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Character'
+                  $ref: "#/components/schemas/Character"
                 type: array
           description: All characters from the player account.
         "403":
@@ -286,7 +286,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Character'
+                  $ref: "#/components/schemas/Character"
                 type: array
           description: A list of characters (does not include the corporation property).
         "400":
@@ -323,7 +323,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Character'
+                  $ref: "#/components/schemas/Character"
                 type: array
           description: All characters from the player account.
         "403":
@@ -359,7 +359,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Player'
+                $ref: "#/components/schemas/Player"
           description: "The player, only id, name and characters properties are returned."
         "403":
           description: Not authorized.
@@ -396,7 +396,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RemovedCharacter'
+                  $ref: "#/components/schemas/RemovedCharacter"
                 type: array
           description: All removed characters from the player account.
         "403":
@@ -411,9 +411,8 @@ paths:
           description: ""
       security:
       - BearerAuth: []
-      summary: |-
-        Returns all characters that were removed from the player account to which the character ID
-                            belongs.
+      summary: Returns all characters that were removed from the player account to
+        which the character ID belongs.
       tags:
       - Application - Characters
   /app/v1/incoming-characters/{characterId}:
@@ -435,7 +434,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RemovedCharacter'
+                  $ref: "#/components/schemas/RemovedCharacter"
                 type: array
           description: All incoming characters from the player account.
         "403":
@@ -450,9 +449,8 @@ paths:
           description: ""
       security:
       - BearerAuth: []
-      summary: |-
-        Returns all characters that were moved from another account to the player account to which the
-                            ID belongs.
+      summary: Returns all characters that were moved from another account to the
+        player account to which the ID belongs.
       tags:
       - Application - Characters
   /app/v1/corp-players/{corporationId}:
@@ -474,7 +472,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Player'
+                  $ref: "#/components/schemas/Player"
                 type: array
           description: "List of players, only id and name properties are returned."
         "403":
@@ -509,7 +507,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Character'
+                  $ref: "#/components/schemas/Character"
                 type: array
           description: List of characters (does not include the corporation property).
         "403":
@@ -594,7 +592,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/EsiTokenData'
+                  $ref: "#/components/schemas/EsiTokenData"
                 type: array
           description: ""
         "403":
@@ -617,8 +615,9 @@ paths:
           description: ""
       security:
       - BearerAuth: []
-      summary: Returns data for all valid tokens (roles are also checked if applicable)
-        for an EVE login.
+      summary: "Returns data for all valid tokens (roles are also checked if applicable)\
+        \ for an EVE login. This returns cached data, it does not check if the token\
+        \ is still valid."
       tags:
       - Application - ESI
   /app/v1/esi/access-token/{characterId}:
@@ -649,7 +648,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EsiAccessToken'
+                $ref: "#/components/schemas/EsiAccessToken"
           description: Success
         "204":
           content:
@@ -671,7 +670,8 @@ paths:
           description: ESI token not found.
       security:
       - BearerAuth: []
-      summary: Returns an access token for a character and EVE login.
+      summary: Returns an access token for a character and EVE login that is valid
+        for at least 60 seconds.
       tags:
       - Application - ESI
   /app/v1/esi:
@@ -679,9 +679,8 @@ paths:
       deprecated: true
       operationId: esiV1
       parameters:
-      - description: |-
-          The EVE character ID those token should be used. Has priority over the query
-               *                       parameter 'datasource'
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
         explode: false
         in: header
         name: Neucore-EveCharacter
@@ -783,16 +782,16 @@ paths:
           description: ""
       security:
       - BearerAuth: []
-      summary: See GET /app/v2/esi
+      summary: See GET /app/v2/esi. The only difference are the return values in case
+        of errors.
       tags:
       - Application - ESI
     post:
       deprecated: true
       operationId: esiPostV1
       parameters:
-      - description: |-
-          The EVE character ID those token should be used. Has priority over the query
-               *                       parameter 'datasource'
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
         explode: false
         in: header
         name: Neucore-EveCharacter
@@ -901,27 +900,27 @@ paths:
           description: ""
       security:
       - BearerAuth: []
-      summary: See POST /app/v2/esi
+      summary: See POST /app/v2/esi. The only difference are the return values in
+        case of errors.
       tags:
       - Application - ESI
   /app/v2/esi:
     get:
-      description: |-
-        Needs role: app-esi-proxy<br>
-             *         Either the header 'Neucore-EveCharacter' and optionally 'Neucore-EveLogin' or the query parameter
-                       'datasource' is required.<br>
-             *         Public ESI routes are not allowed.<br>
-             *         The following headers from ESI are passed through to the response if they exist:
-                       Content-Type Expires X-Esi-Error-Limit-Remain X-Esi-Error-Limit-Reset X-Pages warning, Warning<br>
-             *         The HTTP status code from ESI is also passed through, so there may be more than the documented ones.<br>
-             *         The ESI path and query parameters can alternatively be appended to the path of this endpoint,
-                       this allows to use OpenAPI clients that were generated for the ESI API,
-                       see doc/api-examples for more.
+      description: "Needs role: app-esi-proxy<br>Either the header 'Neucore-EveCharacter'\
+        \ and optionally 'Neucore-EveLogin' or the query parameter 'datasource' is\
+        \ required.<br> Public ESI routes are not allowed.<br>The following headers\
+        \ from ESI are passed through to the response if they exist: Content-Type,\
+        \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
+        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, X-Pages, X-Compatibility-Date,\
+        \ warning, Warning, Retry-After.<br>The HTTP status code from ESI is also\
+        \ passed through, so there may be more than the documented ones.<br>The ESI\
+        \ path and query parameters can alternatively be appended to the path of this\
+        \ endpoint, this allows using OpenAPI clients generated for the EVE API (ESI),\
+        \ see doc/api-examples for more."
       operationId: esiV2
       parameters:
-      - description: |-
-          The EVE character ID those token should be used. Has priority over the query
-                                      parameter 'datasource'
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
         explode: false
         in: header
         name: Neucore-EveCharacter
@@ -938,6 +937,30 @@ paths:
         schema:
           type: string
         style: simple
+      - description: The ESI compatibility date.
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
       - description: The ESI path and query string (without the datasource parameter).
         explode: true
         in: query
@@ -946,10 +969,9 @@ paths:
         schema:
           type: string
         style: form
-      - description: |-
-          The EVE character ID those token should be used from the default login to make the ESI
-                                      request. Optionally followed by a colon and the name of an EVE login to use an alternative
-                                      ESI token.
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
         explode: true
         in: query
         name: datasource
@@ -963,10 +985,9 @@ paths:
             application/json:
               schema:
                 type: string
-          description: |-
-            The data from ESI.<br>
-                                        Please note that the JSON schema type can be an object, array or number etc.,
-                                        unfortunately there is no way to document this.
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
           headers:
             Expires:
               description: RFC7231 formatted datetime string
@@ -1012,7 +1033,8 @@ paths:
             application/json:
               schema:
                 type: string
-          description: "Too many errors, see body for more."
+          description: "An ESI limit was reached, see body for details. The minimum\
+            \ of seconds to try again."
           headers:
             Retry-After:
               description: Delay in seconds.
@@ -1047,9 +1069,8 @@ paths:
     post:
       operationId: esiPostV2
       parameters:
-      - description: |-
-          The EVE character ID those token should be used. Has priority over the query
-               *                       parameter 'datasource'
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
         explode: false
         in: header
         name: Neucore-EveCharacter
@@ -1064,6 +1085,30 @@ paths:
         name: Neucore-EveLogin
         required: false
         schema:
+          type: string
+        style: simple
+      - description: The ESI compatibility date.
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
           type: string
         style: simple
       - explode: true
@@ -1189,7 +1234,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1227,7 +1272,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1247,10 +1292,9 @@ paths:
       - Application - Groups
   /app/v1/groups:
     post:
-      description: |-
-        Needs role: app-groups.<br>
-             *                  Returns only groups that have been added to the app as well.
-             *                  Skips characters that are not found in the local database.
+      description: "Needs role: app-groups.<br> Returns only groups that have been\
+        \ added to the app as well. Skips characters that are not found in the local\
+        \ database."
       operationId: groupsBulkV1
       requestBody:
         content:
@@ -1267,7 +1311,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/CharacterGroups'
+                  $ref: "#/components/schemas/CharacterGroups"
                 type: array
           description: "List of characters (id, name and corporation properties only)\
             \ with groups."
@@ -1308,7 +1352,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1346,7 +1390,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1366,10 +1410,9 @@ paths:
       - Application - Groups
   /app/v1/corp-groups:
     post:
-      description: |-
-        Needs role: app-groups.<br>
-             *                  Returns only groups that have been added to the app as well.
-             *                  Skips corporations that are not found in the local database.
+      description: "Needs role: app-groups.<br> Returns only groups that have been\
+        \ added to the app as well. Skips corporations that are not found in the local\
+        \ database."
       operationId: corpGroupsBulkV1
       requestBody:
         content:
@@ -1386,7 +1429,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Corporation'
+                  $ref: "#/components/schemas/Corporation"
                 type: array
           description: List of corporations with groups but without alliance.
         "400":
@@ -1425,7 +1468,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1463,7 +1506,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1483,10 +1526,9 @@ paths:
       - Application - Groups
   /app/v1/alliance-groups:
     post:
-      description: |-
-        Needs role: app-groups.<br>
-             *                  Returns only groups that have been added to the app as well.
-             *                  Skips alliances that are not found in the local database.
+      description: "Needs role: app-groups.<br>Returns only groups that have been\
+        \ added to the app as well. Skips alliances that are not found in the local\
+        \ database."
       operationId: allianceGroupsBulkV1
       requestBody:
         content:
@@ -1503,7 +1545,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Alliance'
+                  $ref: "#/components/schemas/Alliance"
                 type: array
           description: List of alliances with groups.
         "400":
@@ -1523,10 +1565,9 @@ paths:
       - Application - Groups
   /app/v1/groups-with-fallback:
     get:
-      description: |-
-        Needs role: app-groups.<br>
-             *                  Returns only groups that have been added to the app as well.<br>
-             *                  It is not checked if character, corporation and alliance match.
+      description: "Needs role: app-groups.<br> Returns only groups that have been\
+        \ added to the app as well.<br>It is not checked if character, corporation\
+        \ and alliance match."
       operationId: groupsWithFallbackV1
       parameters:
       - description: EVE character ID.
@@ -1559,7 +1600,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Group'
+                  $ref: "#/components/schemas/Group"
                 type: array
           description: List of groups.
         "403":
@@ -1667,7 +1708,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/CorporationMember'
+                  $ref: "#/components/schemas/CorporationMember"
                 type: array
           description: Members ordered by logonDate descending (character and player
             properties excluded).
@@ -1688,8 +1729,8 @@ components:
   schemas:
     PlayerWithCharcterId:
       example:
-        name: name
         id: 0
+        name: name
         characterId: 6
       properties:
         id:
@@ -1705,11 +1746,11 @@ components:
       type: object
     EsiTokenData:
       example:
-        allianceId: 1
-        corporationId: 6
-        characterName: characterName
         lastChecked: lastChecked
         characterId: 0
+        characterName: characterName
+        corporationId: 6
+        allianceId: 1
       properties:
         lastChecked:
           nullable: true
@@ -1733,11 +1774,11 @@ components:
       type: object
     EsiAccessToken:
       example:
-        expires: 0
+        token: token
         scopes:
         - scopes
         - scopes
-        token: token
+        expires: 0
       properties:
         token:
           type: string
@@ -1756,93 +1797,99 @@ components:
       example:
         character:
           validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          name: name
+          main: true
+          esiTokens:
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
           created: 2000-01-23T04:56:07.000+00:00
           lastUpdate: 2000-01-23T04:56:07.000+00:00
           corporation:
-            autoAllowlist: true
+            id: 5
+            name: name
             ticker: ticker
             alliance:
-              ticker: ticker
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
               id: 2
-            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            name: name
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
             groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
+            - id: 6
               name: name
               description: description
-              id: 6
-            - isDefault: true
               visibility: private
               autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
               name: name
               description: description
-              id: 6
-            id: 5
-          name: name
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          main: true
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
           characterNameChanges:
           - oldName: oldName
             changeDate: 2000-01-23T04:56:07.000+00:00
           - oldName: oldName
             changeDate: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          esiTokens:
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
         groups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
+        - id: 6
           name: name
           description: description
-          id: 6
-        - isDefault: true
           visibility: private
           autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
           name: name
           description: description
-          id: 6
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
         deactivated: "no"
       properties:
         character:
-          $ref: '#/components/schemas/Character'
+          $ref: "#/components/schemas/Character"
         groups:
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
         deactivated:
           description: Groups deactivation status.
@@ -1871,7 +1918,7 @@ components:
           type: string
         URLs:
           items:
-            $ref: '#/components/schemas/PluginConfigurationURL'
+            $ref: "#/components/schemas/PluginConfigurationURL"
           type: array
         textTop:
           type: string
@@ -1917,7 +1964,7 @@ components:
           type: string
         URLs:
           items:
-            $ref: '#/components/schemas/PluginConfigurationURL'
+            $ref: "#/components/schemas/PluginConfigurationURL"
           type: array
         textTop:
           type: string
@@ -1997,12 +2044,12 @@ components:
       type: object
     ServiceAccount:
       example:
-        name: name
         serviceId: 0
         serviceName: serviceName
         characterId: 6
         username: username
         status: Pending
+        name: name
       properties:
         serviceId:
           type: integer
@@ -2036,22 +2083,24 @@ components:
     Alliance:
       description: EVE Alliance.
       example:
-        ticker: ticker
-        name: name
-        groups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
         id: 2
+        name: name
+        ticker: ticker
+        groups:
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
       properties:
         id:
           description: EVE alliance ID.
@@ -2069,7 +2118,7 @@ components:
         groups:
           description: "Groups for automatic assignment (API: not included by default)."
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
       required:
       - id
@@ -2078,39 +2127,41 @@ components:
       type: object
     App:
       example:
-        eveLogins:
-        - esiScopes: esiScopes
-          name: name
-          description: description
-          id: 1
-          eveRoles:
-          - eveRoles
-          - eveRoles
-        - esiScopes: esiScopes
-          name: name
-          description: description
-          id: 1
-          eveRoles:
-          - eveRoles
-          - eveRoles
-        roles:
-        - null
-        - null
-        name: name
-        groups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
         id: 0
+        name: name
+        roles:
+        - app
+        - app
+        groups:
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        eveLogins:
+        - id: 1
+          name: name
+          description: description
+          esiScopes: esiScopes
+          eveRoles:
+          - eveRoles
+          - eveRoles
+        - id: 1
+          name: name
+          description: description
+          esiScopes: esiScopes
+          eveRoles:
+          - eveRoles
+          - eveRoles
       properties:
         id:
           description: App ID
@@ -2122,18 +2173,18 @@ components:
           nullable: true
           type: string
         roles:
-          description: Roles for authorization.
+          description: Roles for authorisation.
           items:
-            $ref: '#/components/schemas/Role'
+            $ref: "#/components/schemas/Role"
           type: array
         groups:
           description: Groups the app can see.
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
         eveLogins:
           items:
-            $ref: '#/components/schemas/EveLogin'
+            $ref: "#/components/schemas/EveLogin"
           type: array
       required:
       - id
@@ -2142,79 +2193,82 @@ components:
     Character:
       example:
         validToken: true
+        validTokenTime: 2000-01-23T04:56:07.000+00:00
         tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        name: name
+        main: true
+        esiTokens:
+        - eveLoginId: 6
+          characterId: 1
+          playerId: 5
+          playerName: playerName
+          character: null
+          validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
+          hasRoles: true
+          lastChecked: 2000-01-23T04:56:07.000+00:00
+        - eveLoginId: 6
+          characterId: 1
+          playerId: 5
+          playerName: playerName
+          character: null
+          validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
+          hasRoles: true
+          lastChecked: 2000-01-23T04:56:07.000+00:00
         created: 2000-01-23T04:56:07.000+00:00
         lastUpdate: 2000-01-23T04:56:07.000+00:00
         corporation:
-          autoAllowlist: true
+          id: 5
+          name: name
           ticker: ticker
           alliance:
-            ticker: ticker
-            name: name
-            groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
             id: 2
-          trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-          name: name
+            name: name
+            ticker: ticker
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
           groups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
+          - id: 6
             name: name
             description: description
-            id: 6
-          - isDefault: true
             visibility: private
             autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
             name: name
             description: description
-            id: 6
-          id: 5
-        name: name
-        validTokenTime: 2000-01-23T04:56:07.000+00:00
-        main: true
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+          autoAllowlist: true
         characterNameChanges:
         - oldName: oldName
           changeDate: 2000-01-23T04:56:07.000+00:00
         - oldName: oldName
           changeDate: 2000-01-23T04:56:07.000+00:00
-        id: 0
-        esiTokens:
-        - validToken: true
-          character: null
-          playerName: playerName
-          hasRoles: true
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          eveLoginId: 6
-          characterId: 1
-          lastChecked: 2000-01-23T04:56:07.000+00:00
-          playerId: 5
-        - validToken: true
-          character: null
-          playerName: playerName
-          hasRoles: true
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          eveLoginId: 6
-          characterId: 1
-          lastChecked: 2000-01-23T04:56:07.000+00:00
-          playerId: 5
       properties:
         validToken:
-          description: |-
-            Shows if character's default refresh token is valid or not.
-                                    This is null if there is no refresh token (EVE SSOv1 only)
-                                    or a valid token but without scopes (SSOv2).
+          description: Shows if character's default refresh token is valid or not.
+            This is null if there is no refresh token (EVE SSOv1 only) or a valid
+            token but without scopes (SSOv2).
           nullable: true
           type: boolean
         validTokenTime:
@@ -2241,7 +2295,7 @@ components:
         esiTokens:
           description: "ESI tokens of the character (API: not included by default)."
           items:
-            $ref: '#/components/schemas/EsiToken'
+            $ref: "#/components/schemas/EsiToken"
           type: array
         created:
           format: date-time
@@ -2253,11 +2307,11 @@ components:
           nullable: true
           type: string
         corporation:
-          $ref: '#/components/schemas/Corporation'
+          $ref: "#/components/schemas/Corporation"
         characterNameChanges:
           description: "List of previous character names (API: not included by default)."
           items:
-            $ref: '#/components/schemas/CharacterNameChange'
+            $ref: "#/components/schemas/CharacterNameChange"
           type: array
       required:
       - id
@@ -2282,41 +2336,45 @@ components:
     Corporation:
       description: EVE corporation.
       example:
-        autoAllowlist: true
+        id: 5
+        name: name
         ticker: ticker
         alliance:
-          ticker: ticker
-          name: name
-          groups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
           id: 2
-        trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-        name: name
+          name: name
+          ticker: ticker
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
         groups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
+        - id: 6
           name: name
           description: description
-          id: 6
-        - isDefault: true
           visibility: private
           autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
           name: name
           description: description
-          id: 6
-        id: 5
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+        autoAllowlist: true
       properties:
         id:
           description: EVE corporation ID.
@@ -2332,11 +2390,11 @@ components:
           nullable: true
           type: string
         alliance:
-          $ref: '#/components/schemas/Alliance'
+          $ref: "#/components/schemas/Alliance"
         groups:
           description: "Groups for automatic assignment (API: not included by default)."
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
         trackingLastUpdate:
           description: "Last update of corporation member tracking data (API: not\
@@ -2357,380 +2415,400 @@ components:
       description: "The player property contains only id and name, character does\
         \ not contain corporation."
       example:
-        missingCharacterMailSentDate: 2000-01-23T04:56:07.000+00:00
+        player:
+          serviceAccounts:
+          - serviceId: 0
+            serviceName: serviceName
+            characterId: 6
+            username: username
+            status: Pending
+            name: name
+          - serviceId: 0
+            serviceName: serviceName
+            characterId: 6
+            username: username
+            status: Pending
+            name: name
+          characterId: 1
+          corporationName: corporationName
+          allianceName: allianceName
+          id: 5
+          name: name
+          status: standard
+          roles:
+          - app
+          - app
+          characters:
+          - validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            name: name
+            main: true
+            esiTokens:
+            - eveLoginId: 6
+              characterId: 1
+              playerId: 5
+              playerName: playerName
+              character: null
+              validToken: true
+              validTokenTime: 2000-01-23T04:56:07.000+00:00
+              hasRoles: true
+              lastChecked: 2000-01-23T04:56:07.000+00:00
+            - eveLoginId: 6
+              characterId: 1
+              playerId: 5
+              playerName: playerName
+              character: null
+              validToken: true
+              validTokenTime: 2000-01-23T04:56:07.000+00:00
+              hasRoles: true
+              lastChecked: 2000-01-23T04:56:07.000+00:00
+            created: 2000-01-23T04:56:07.000+00:00
+            lastUpdate: 2000-01-23T04:56:07.000+00:00
+            corporation:
+              id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 2
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            characterNameChanges:
+            - oldName: oldName
+              changeDate: 2000-01-23T04:56:07.000+00:00
+            - oldName: oldName
+              changeDate: 2000-01-23T04:56:07.000+00:00
+          - validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            name: name
+            main: true
+            esiTokens:
+            - eveLoginId: 6
+              characterId: 1
+              playerId: 5
+              playerName: playerName
+              character: null
+              validToken: true
+              validTokenTime: 2000-01-23T04:56:07.000+00:00
+              hasRoles: true
+              lastChecked: 2000-01-23T04:56:07.000+00:00
+            - eveLoginId: 6
+              characterId: 1
+              playerId: 5
+              playerName: playerName
+              character: null
+              validToken: true
+              validTokenTime: 2000-01-23T04:56:07.000+00:00
+              hasRoles: true
+              lastChecked: 2000-01-23T04:56:07.000+00:00
+            created: 2000-01-23T04:56:07.000+00:00
+            lastUpdate: 2000-01-23T04:56:07.000+00:00
+            corporation:
+              id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 2
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            characterNameChanges:
+            - oldName: oldName
+              changeDate: 2000-01-23T04:56:07.000+00:00
+            - oldName: oldName
+              changeDate: 2000-01-23T04:56:07.000+00:00
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          managerGroups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          managerApps:
+          - id: 0
+            name: name
+            roles:
+            - app
+            - app
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            eveLogins:
+            - id: 1
+              name: name
+              description: description
+              esiScopes: esiScopes
+              eveRoles:
+              - eveRoles
+              - eveRoles
+            - id: 1
+              name: name
+              description: description
+              esiScopes: esiScopes
+              eveRoles:
+              - eveRoles
+              - eveRoles
+          - id: 0
+            name: name
+            roles:
+            - app
+            - app
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            eveLogins:
+            - id: 1
+              name: name
+              description: description
+              esiScopes: esiScopes
+              eveRoles:
+              - eveRoles
+              - eveRoles
+            - id: 1
+              name: name
+              description: description
+              esiScopes: esiScopes
+              eveRoles:
+              - eveRoles
+              - eveRoles
+          removedCharacters:
+          - newPlayerId: 5
+            newPlayerName: newPlayerName
+            player: null
+            characterId: 2
+            characterName: characterName
+            removedDate: 2000-01-23T04:56:07.000+00:00
+            reason: moved
+            deletedBy: null
+          - newPlayerId: 5
+            newPlayerName: newPlayerName
+            player: null
+            characterId: 2
+            characterName: characterName
+            removedDate: 2000-01-23T04:56:07.000+00:00
+            reason: moved
+            deletedBy: null
+          incomingCharacters:
+          - newPlayerId: 5
+            newPlayerName: newPlayerName
+            player: null
+            characterId: 2
+            characterName: characterName
+            removedDate: 2000-01-23T04:56:07.000+00:00
+            reason: moved
+            deletedBy: null
+          - newPlayerId: 5
+            newPlayerName: newPlayerName
+            player: null
+            characterId: 2
+            characterName: characterName
+            removedDate: 2000-01-23T04:56:07.000+00:00
+            reason: moved
+            deletedBy: null
+        id: 0
+        name: name
+        location:
+          id: 6
+          category: system
+          name: name
+        logoffDate: 2000-01-23T04:56:07.000+00:00
+        logonDate: 2000-01-23T04:56:07.000+00:00
+        shipType:
+          id: 1
+          name: name
+        startDate: 2000-01-23T04:56:07.000+00:00
         character:
           validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          name: name
+          main: true
+          esiTokens:
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
           created: 2000-01-23T04:56:07.000+00:00
           lastUpdate: 2000-01-23T04:56:07.000+00:00
           corporation:
-            autoAllowlist: true
+            id: 5
+            name: name
             ticker: ticker
             alliance:
-              ticker: ticker
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
               id: 2
-            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            name: name
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
             groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
+            - id: 6
               name: name
               description: description
-              id: 6
-            - isDefault: true
               visibility: private
               autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
               name: name
               description: description
-              id: 6
-            id: 5
-          name: name
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          main: true
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
           characterNameChanges:
           - oldName: oldName
             changeDate: 2000-01-23T04:56:07.000+00:00
           - oldName: oldName
             changeDate: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          esiTokens:
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-        missingCharacterMailSentNumber: 5
-        name: name
-        shipType:
-          name: name
-          id: 1
-        logoffDate: 2000-01-23T04:56:07.000+00:00
-        location:
-          name: name
-          id: 6
-          category: system
-        logonDate: 2000-01-23T04:56:07.000+00:00
-        id: 0
+        missingCharacterMailSentDate: 2000-01-23T04:56:07.000+00:00
         missingCharacterMailSentResult: missingCharacterMailSentResult
-        startDate: 2000-01-23T04:56:07.000+00:00
-        player:
-          incomingCharacters:
-          - newPlayerName: newPlayerName
-            reason: moved
-            newPlayerId: 5
-            characterName: characterName
-            characterId: 2
-            deletedBy: null
-            player: null
-            removedDate: 2000-01-23T04:56:07.000+00:00
-          - newPlayerName: newPlayerName
-            reason: moved
-            newPlayerId: 5
-            characterName: characterName
-            characterId: 2
-            deletedBy: null
-            player: null
-            removedDate: 2000-01-23T04:56:07.000+00:00
-          serviceAccounts:
-          - name: name
-            serviceId: 0
-            serviceName: serviceName
-            characterId: 6
-            username: username
-            status: Pending
-          - name: name
-            serviceId: 0
-            serviceName: serviceName
-            characterId: 6
-            username: username
-            status: Pending
-          corporationName: corporationName
-          roles:
-          - null
-          - null
-          groups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          removedCharacters:
-          - newPlayerName: newPlayerName
-            reason: moved
-            newPlayerId: 5
-            characterName: characterName
-            characterId: 2
-            deletedBy: null
-            player: null
-            removedDate: 2000-01-23T04:56:07.000+00:00
-          - newPlayerName: newPlayerName
-            reason: moved
-            newPlayerId: 5
-            characterName: characterName
-            characterId: 2
-            deletedBy: null
-            player: null
-            removedDate: 2000-01-23T04:56:07.000+00:00
-          characters:
-          - validToken: true
-            tokenLastChecked: 2000-01-23T04:56:07.000+00:00
-            created: 2000-01-23T04:56:07.000+00:00
-            lastUpdate: 2000-01-23T04:56:07.000+00:00
-            corporation:
-              autoAllowlist: true
-              ticker: ticker
-              alliance:
-                ticker: ticker
-                name: name
-                groups:
-                - isDefault: true
-                  visibility: private
-                  autoAccept: true
-                  name: name
-                  description: description
-                  id: 6
-                - isDefault: true
-                  visibility: private
-                  autoAccept: true
-                  name: name
-                  description: description
-                  id: 6
-                id: 2
-              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              id: 5
-            name: name
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            main: true
-            characterNameChanges:
-            - oldName: oldName
-              changeDate: 2000-01-23T04:56:07.000+00:00
-            - oldName: oldName
-              changeDate: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            esiTokens:
-            - validToken: true
-              character: null
-              playerName: playerName
-              hasRoles: true
-              validTokenTime: 2000-01-23T04:56:07.000+00:00
-              eveLoginId: 6
-              characterId: 1
-              lastChecked: 2000-01-23T04:56:07.000+00:00
-              playerId: 5
-            - validToken: true
-              character: null
-              playerName: playerName
-              hasRoles: true
-              validTokenTime: 2000-01-23T04:56:07.000+00:00
-              eveLoginId: 6
-              characterId: 1
-              lastChecked: 2000-01-23T04:56:07.000+00:00
-              playerId: 5
-          - validToken: true
-            tokenLastChecked: 2000-01-23T04:56:07.000+00:00
-            created: 2000-01-23T04:56:07.000+00:00
-            lastUpdate: 2000-01-23T04:56:07.000+00:00
-            corporation:
-              autoAllowlist: true
-              ticker: ticker
-              alliance:
-                ticker: ticker
-                name: name
-                groups:
-                - isDefault: true
-                  visibility: private
-                  autoAccept: true
-                  name: name
-                  description: description
-                  id: 6
-                - isDefault: true
-                  visibility: private
-                  autoAccept: true
-                  name: name
-                  description: description
-                  id: 6
-                id: 2
-              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              id: 5
-            name: name
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            main: true
-            characterNameChanges:
-            - oldName: oldName
-              changeDate: 2000-01-23T04:56:07.000+00:00
-            - oldName: oldName
-              changeDate: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            esiTokens:
-            - validToken: true
-              character: null
-              playerName: playerName
-              hasRoles: true
-              validTokenTime: 2000-01-23T04:56:07.000+00:00
-              eveLoginId: 6
-              characterId: 1
-              lastChecked: 2000-01-23T04:56:07.000+00:00
-              playerId: 5
-            - validToken: true
-              character: null
-              playerName: playerName
-              hasRoles: true
-              validTokenTime: 2000-01-23T04:56:07.000+00:00
-              eveLoginId: 6
-              characterId: 1
-              lastChecked: 2000-01-23T04:56:07.000+00:00
-              playerId: 5
-          managerApps:
-          - eveLogins:
-            - esiScopes: esiScopes
-              name: name
-              description: description
-              id: 1
-              eveRoles:
-              - eveRoles
-              - eveRoles
-            - esiScopes: esiScopes
-              name: name
-              description: description
-              id: 1
-              eveRoles:
-              - eveRoles
-              - eveRoles
-            roles:
-            - null
-            - null
-            name: name
-            groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            id: 0
-          - eveLogins:
-            - esiScopes: esiScopes
-              name: name
-              description: description
-              id: 1
-              eveRoles:
-              - eveRoles
-              - eveRoles
-            - esiScopes: esiScopes
-              name: name
-              description: description
-              id: 1
-              eveRoles:
-              - eveRoles
-              - eveRoles
-            roles:
-            - null
-            - null
-            name: name
-            groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            id: 0
-          name: name
-          allianceName: allianceName
-          id: 5
-          managerGroups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          characterId: 1
-          status: standard
+        missingCharacterMailSentNumber: 5
       properties:
         player:
-          $ref: '#/components/schemas/Player'
+          $ref: "#/components/schemas/Player"
         id:
           description: EVE Character ID.
           format: int64
@@ -2741,7 +2819,7 @@ components:
           nullable: true
           type: string
         location:
-          $ref: '#/components/schemas/EsiLocation'
+          $ref: "#/components/schemas/EsiLocation"
         logoffDate:
           format: date-time
           nullable: true
@@ -2751,13 +2829,13 @@ components:
           nullable: true
           type: string
         shipType:
-          $ref: '#/components/schemas/EsiType'
+          $ref: "#/components/schemas/EsiType"
         startDate:
           format: date-time
           nullable: true
           type: string
         character:
-          $ref: '#/components/schemas/Character'
+          $ref: "#/components/schemas/Character"
         missingCharacterMailSentDate:
           description: Date and time of the last sent mail.
           format: date-time
@@ -2777,9 +2855,9 @@ components:
     EsiLocation:
       description: "An EVE location (System, Station, Structure, ...)"
       example:
-        name: name
         id: 6
         category: system
+        name: name
       properties:
         id:
           format: int64
@@ -2802,15 +2880,15 @@ components:
       type: object
     EsiToken:
       example:
-        validToken: true
-        character: null
-        playerName: playerName
-        hasRoles: true
-        validTokenTime: 2000-01-23T04:56:07.000+00:00
         eveLoginId: 6
         characterId: 1
-        lastChecked: 2000-01-23T04:56:07.000+00:00
         playerId: 5
+        playerName: playerName
+        character: null
+        validToken: true
+        validTokenTime: 2000-01-23T04:56:07.000+00:00
+        hasRoles: true
+        lastChecked: 2000-01-23T04:56:07.000+00:00
       properties:
         eveLoginId:
           description: ID of EveLogin
@@ -2825,7 +2903,7 @@ components:
           description: Name of Player
           type: string
         character:
-          $ref: '#/components/schemas/Character'
+          $ref: "#/components/schemas/Character"
         validToken:
           description: |-
             Shows if the refresh token is valid or not.
@@ -2862,8 +2940,8 @@ components:
     EsiType:
       description: An EVE name from the category "inventory_type".
       example:
-        name: name
         id: 1
+        name: name
       properties:
         id:
           format: int64
@@ -2878,10 +2956,10 @@ components:
       type: object
     EveLogin:
       example:
-        esiScopes: esiScopes
+        id: 1
         name: name
         description: description
-        id: 1
+        esiScopes: esiScopes
         eveRoles:
         - eveRoles
         - eveRoles
@@ -2915,12 +2993,13 @@ components:
       type: object
     Group:
       example:
-        isDefault: true
-        visibility: private
-        autoAccept: true
+        id: 6
         name: name
         description: description
-        id: 6
+        visibility: private
+        autoAccept: true
+        isDefault: true
+        isAutoManaged: true
       properties:
         id:
           description: Group ID.
@@ -2945,6 +3024,10 @@ components:
           type: boolean
         isDefault:
           type: boolean
+        isAutoManaged:
+          description: "API: The value of this property is not always set."
+          nullable: true
+          type: boolean
       required:
       - id
       - name
@@ -2956,9 +3039,9 @@ components:
           nullable: true
           type: integer
         player:
-          $ref: '#/components/schemas/Player'
+          $ref: "#/components/schemas/Player"
         group:
-          $ref: '#/components/schemas/Group'
+          $ref: "#/components/schemas/Group"
         created:
           format: date-time
           nullable: true
@@ -2978,297 +3061,313 @@ components:
       type: object
     Player:
       example:
-        incomingCharacters:
-        - newPlayerName: newPlayerName
-          reason: moved
-          newPlayerId: 5
-          characterName: characterName
-          characterId: 2
-          deletedBy: null
-          player: null
-          removedDate: 2000-01-23T04:56:07.000+00:00
-        - newPlayerName: newPlayerName
-          reason: moved
-          newPlayerId: 5
-          characterName: characterName
-          characterId: 2
-          deletedBy: null
-          player: null
-          removedDate: 2000-01-23T04:56:07.000+00:00
         serviceAccounts:
-        - name: name
-          serviceId: 0
+        - serviceId: 0
           serviceName: serviceName
           characterId: 6
           username: username
           status: Pending
-        - name: name
-          serviceId: 0
+          name: name
+        - serviceId: 0
           serviceName: serviceName
           characterId: 6
           username: username
           status: Pending
+          name: name
+        characterId: 1
         corporationName: corporationName
-        roles:
-        - null
-        - null
-        groups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        removedCharacters:
-        - newPlayerName: newPlayerName
-          reason: moved
-          newPlayerId: 5
-          characterName: characterName
-          characterId: 2
-          deletedBy: null
-          player: null
-          removedDate: 2000-01-23T04:56:07.000+00:00
-        - newPlayerName: newPlayerName
-          reason: moved
-          newPlayerId: 5
-          characterName: characterName
-          characterId: 2
-          deletedBy: null
-          player: null
-          removedDate: 2000-01-23T04:56:07.000+00:00
-        characters:
-        - validToken: true
-          tokenLastChecked: 2000-01-23T04:56:07.000+00:00
-          created: 2000-01-23T04:56:07.000+00:00
-          lastUpdate: 2000-01-23T04:56:07.000+00:00
-          corporation:
-            autoAllowlist: true
-            ticker: ticker
-            alliance:
-              ticker: ticker
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              id: 2
-            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            name: name
-            groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            id: 5
-          name: name
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          main: true
-          characterNameChanges:
-          - oldName: oldName
-            changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
-            changeDate: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          esiTokens:
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-        - validToken: true
-          tokenLastChecked: 2000-01-23T04:56:07.000+00:00
-          created: 2000-01-23T04:56:07.000+00:00
-          lastUpdate: 2000-01-23T04:56:07.000+00:00
-          corporation:
-            autoAllowlist: true
-            ticker: ticker
-            alliance:
-              ticker: ticker
-              name: name
-              groups:
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              - isDefault: true
-                visibility: private
-                autoAccept: true
-                name: name
-                description: description
-                id: 6
-              id: 2
-            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            name: name
-            groups:
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            - isDefault: true
-              visibility: private
-              autoAccept: true
-              name: name
-              description: description
-              id: 6
-            id: 5
-          name: name
-          validTokenTime: 2000-01-23T04:56:07.000+00:00
-          main: true
-          characterNameChanges:
-          - oldName: oldName
-            changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
-            changeDate: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          esiTokens:
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-          - validToken: true
-            character: null
-            playerName: playerName
-            hasRoles: true
-            validTokenTime: 2000-01-23T04:56:07.000+00:00
-            eveLoginId: 6
-            characterId: 1
-            lastChecked: 2000-01-23T04:56:07.000+00:00
-            playerId: 5
-        managerApps:
-        - eveLogins:
-          - esiScopes: esiScopes
-            name: name
-            description: description
-            id: 1
-            eveRoles:
-            - eveRoles
-            - eveRoles
-          - esiScopes: esiScopes
-            name: name
-            description: description
-            id: 1
-            eveRoles:
-            - eveRoles
-            - eveRoles
-          roles:
-          - null
-          - null
-          name: name
-          groups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          id: 0
-        - eveLogins:
-          - esiScopes: esiScopes
-            name: name
-            description: description
-            id: 1
-            eveRoles:
-            - eveRoles
-            - eveRoles
-          - esiScopes: esiScopes
-            name: name
-            description: description
-            id: 1
-            eveRoles:
-            - eveRoles
-            - eveRoles
-          roles:
-          - null
-          - null
-          name: name
-          groups:
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          - isDefault: true
-            visibility: private
-            autoAccept: true
-            name: name
-            description: description
-            id: 6
-          id: 0
-        name: name
         allianceName: allianceName
         id: 5
-        managerGroups:
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        - isDefault: true
-          visibility: private
-          autoAccept: true
-          name: name
-          description: description
-          id: 6
-        characterId: 1
+        name: name
         status: standard
+        roles:
+        - app
+        - app
+        characters:
+        - validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
+          tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          name: name
+          main: true
+          esiTokens:
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          created: 2000-01-23T04:56:07.000+00:00
+          lastUpdate: 2000-01-23T04:56:07.000+00:00
+          corporation:
+            id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 2
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          characterNameChanges:
+          - oldName: oldName
+            changeDate: 2000-01-23T04:56:07.000+00:00
+          - oldName: oldName
+            changeDate: 2000-01-23T04:56:07.000+00:00
+        - validToken: true
+          validTokenTime: 2000-01-23T04:56:07.000+00:00
+          tokenLastChecked: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          name: name
+          main: true
+          esiTokens:
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          - eveLoginId: 6
+            characterId: 1
+            playerId: 5
+            playerName: playerName
+            character: null
+            validToken: true
+            validTokenTime: 2000-01-23T04:56:07.000+00:00
+            hasRoles: true
+            lastChecked: 2000-01-23T04:56:07.000+00:00
+          created: 2000-01-23T04:56:07.000+00:00
+          lastUpdate: 2000-01-23T04:56:07.000+00:00
+          corporation:
+            id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 2
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          characterNameChanges:
+          - oldName: oldName
+            changeDate: 2000-01-23T04:56:07.000+00:00
+          - oldName: oldName
+            changeDate: 2000-01-23T04:56:07.000+00:00
+        groups:
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        managerGroups:
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        managerApps:
+        - id: 0
+          name: name
+          roles:
+          - app
+          - app
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          eveLogins:
+          - id: 1
+            name: name
+            description: description
+            esiScopes: esiScopes
+            eveRoles:
+            - eveRoles
+            - eveRoles
+          - id: 1
+            name: name
+            description: description
+            esiScopes: esiScopes
+            eveRoles:
+            - eveRoles
+            - eveRoles
+        - id: 0
+          name: name
+          roles:
+          - app
+          - app
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          eveLogins:
+          - id: 1
+            name: name
+            description: description
+            esiScopes: esiScopes
+            eveRoles:
+            - eveRoles
+            - eveRoles
+          - id: 1
+            name: name
+            description: description
+            esiScopes: esiScopes
+            eveRoles:
+            - eveRoles
+            - eveRoles
+        removedCharacters:
+        - newPlayerId: 5
+          newPlayerName: newPlayerName
+          player: null
+          characterId: 2
+          characterName: characterName
+          removedDate: 2000-01-23T04:56:07.000+00:00
+          reason: moved
+          deletedBy: null
+        - newPlayerId: 5
+          newPlayerName: newPlayerName
+          player: null
+          characterId: 2
+          characterName: characterName
+          removedDate: 2000-01-23T04:56:07.000+00:00
+          reason: moved
+          deletedBy: null
+        incomingCharacters:
+        - newPlayerId: 5
+          newPlayerName: newPlayerName
+          player: null
+          characterId: 2
+          characterName: characterName
+          removedDate: 2000-01-23T04:56:07.000+00:00
+          reason: moved
+          deletedBy: null
+        - newPlayerId: 5
+          newPlayerName: newPlayerName
+          player: null
+          characterId: 2
+          characterName: characterName
+          removedDate: 2000-01-23T04:56:07.000+00:00
+          reason: moved
+          deletedBy: null
       properties:
         serviceAccounts:
           description: "External service accounts (API: not included by default)"
           items:
-            $ref: '#/components/schemas/ServiceAccount'
+            $ref: "#/components/schemas/ServiceAccount"
           type: array
         characterId:
           description: "ID of main character (API: not included by default)"
@@ -3296,40 +3395,40 @@ components:
           - managed
           type: string
         roles:
-          description: Roles for authorization.
+          description: Roles for authorisation.
           items:
-            $ref: '#/components/schemas/Role'
+            $ref: "#/components/schemas/Role"
           type: array
         characters:
           items:
-            $ref: '#/components/schemas/Character'
+            $ref: "#/components/schemas/Character"
           type: array
         groups:
           description: Group membership.
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
         managerGroups:
           description: Manager of groups.
           items:
-            $ref: '#/components/schemas/Group'
+            $ref: "#/components/schemas/Group"
           type: array
         managerApps:
           description: Manager of apps.
           items:
-            $ref: '#/components/schemas/App'
+            $ref: "#/components/schemas/App"
           type: array
         removedCharacters:
           description: "Characters that were removed from a player (API: not included\
             \ by default)."
           items:
-            $ref: '#/components/schemas/RemovedCharacter'
+            $ref: "#/components/schemas/RemovedCharacter"
           type: array
         incomingCharacters:
           description: "Characters that were moved from another player account to\
             \ this account (API: not included by default)."
           items:
-            $ref: '#/components/schemas/RemovedCharacter'
+            $ref: "#/components/schemas/RemovedCharacter"
           type: array
       required:
       - id
@@ -3343,30 +3442,30 @@ components:
         name:
           type: string
         configurationDatabase:
-          $ref: '#/components/schemas/PluginConfigurationDatabase'
+          $ref: "#/components/schemas/PluginConfigurationDatabase"
         configurationFile:
-          $ref: '#/components/schemas/PluginConfigurationFile'
+          $ref: "#/components/schemas/PluginConfigurationFile"
       required:
       - id
       - name
       type: object
     RemovedCharacter:
       example:
-        newPlayerName: newPlayerName
-        reason: moved
         newPlayerId: 5
-        characterName: characterName
-        characterId: 2
-        deletedBy: null
+        newPlayerName: newPlayerName
         player: null
+        characterId: 2
+        characterName: characterName
         removedDate: 2000-01-23T04:56:07.000+00:00
+        reason: moved
+        deletedBy: null
       properties:
         newPlayerId:
           type: integer
         newPlayerName:
           type: string
         player:
-          $ref: '#/components/schemas/Player'
+          $ref: "#/components/schemas/Player"
         characterId:
           description: EVE character ID.
           format: int64
@@ -3393,7 +3492,7 @@ components:
           nullable: true
           type: string
         deletedBy:
-          $ref: '#/components/schemas/Player'
+          $ref: "#/components/schemas/Player"
       required:
       - characterId
       - characterName

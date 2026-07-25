@@ -11,11 +11,11 @@ client.go
 configuration.go
 docs/Alliance.md
 docs/App.md
-docs/ApplicationApi.md
-docs/ApplicationCharactersApi.md
-docs/ApplicationESIApi.md
-docs/ApplicationGroupsApi.md
-docs/ApplicationTrackingApi.md
+docs/ApplicationAPI.md
+docs/ApplicationCharactersAPI.md
+docs/ApplicationESIAPI.md
+docs/ApplicationGroupsAPI.md
+docs/ApplicationTrackingAPI.md
 docs/Character.md
 docs/CharacterGroups.md
 docs/CharacterNameChange.md

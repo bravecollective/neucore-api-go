@@ -1,10 +1,10 @@
-# \ApplicationTrackingApi
+# \ApplicationTrackingAPI
 
 All URIs are relative to *https://localhost/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**MemberTrackingV1**](ApplicationTrackingApi.md#MemberTrackingV1) | **Get** /app/v1/corporation/{id}/member-tracking | Return corporation member tracking data.
+[**MemberTrackingV1**](ApplicationTrackingAPI.md#MemberTrackingV1) | **Get** /app/v1/corporation/{id}/member-tracking | Return corporation member tracking data.
 
 
 
@@ -22,27 +22,27 @@ Return corporation member tracking data.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    id := int32(56) // int32 | EVE corporation ID.
-    inactive := int32(56) // int32 | Limit to members who have been inactive for x days or longer. (optional)
-    active := int32(56) // int32 | Limit to members who were active in the last x days. (optional)
-    account := "account_example" // string | Limit to members with (true) or without (false) an account. (optional)
+	id := int32(56) // int32 | EVE corporation ID.
+	inactive := int32(56) // int32 | Limit to members who have been inactive for x days or longer. (optional)
+	active := int32(56) // int32 | Limit to members who were active in the last x days. (optional)
+	account := "account_example" // string | Limit to members with (true) or without (false) an account. (optional)
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationTrackingApi.MemberTrackingV1(context.Background(), id).Inactive(inactive).Active(active).Account(account).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationTrackingApi.MemberTrackingV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `MemberTrackingV1`: []CorporationMember
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationTrackingApi.MemberTrackingV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationTrackingAPI.MemberTrackingV1(context.Background(), id).Inactive(inactive).Active(active).Account(account).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationTrackingAPI.MemberTrackingV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MemberTrackingV1`: []CorporationMember
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationTrackingAPI.MemberTrackingV1`: %v\n", resp)
 }
 ```
 

@@ -1,10 +1,10 @@
-# \ApplicationApi
+# \ApplicationAPI
 
 All URIs are relative to *https://localhost/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**ShowV1**](ApplicationApi.md#ShowV1) | **Get** /app/v1/show | Show app information.
+[**ShowV1**](ApplicationAPI.md#ShowV1) | **Get** /app/v1/show | Show app information.
 
 
 
@@ -22,23 +22,23 @@ Show app information.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationApi.ShowV1(context.Background()).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationApi.ShowV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `ShowV1`: App
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationApi.ShowV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationAPI.ShowV1(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationAPI.ShowV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ShowV1`: App
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationAPI.ShowV1`: %v\n", resp)
 }
 ```
 

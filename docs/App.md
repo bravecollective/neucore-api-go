@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **NullableInt32** | App ID | 
 **Name** | **NullableString** | App name | 
-**Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorization. | [optional] 
+**Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorisation. | [optional] 
 **Groups** | Pointer to [**[]Group**](Group.md) | Groups the app can see. | [optional] 
 **EveLogins** | Pointer to [**[]EveLogin**](EveLogin.md) |  | [optional] 
 

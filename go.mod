@@ -1,6 +1,6 @@
 module github.com/bravecollective/neucore-api-go
 
-go 1.18
+go 1.23
 
 require (
 )

@@ -1,20 +1,20 @@
-# \ApplicationGroupsApi
+# \ApplicationGroupsAPI
 
 All URIs are relative to *https://localhost/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AllianceGroupsBulkV1**](ApplicationGroupsApi.md#AllianceGroupsBulkV1) | **Post** /app/v1/alliance-groups | Return groups of multiple alliances.
-[**AllianceGroupsV1**](ApplicationGroupsApi.md#AllianceGroupsV1) | **Get** /app/v1/alliance-groups/{aid} | Return groups of the alliance.
-[**AllianceGroupsV2**](ApplicationGroupsApi.md#AllianceGroupsV2) | **Get** /app/v2/alliance-groups/{aid} | Return groups of the alliance.
-[**CorpGroupsBulkV1**](ApplicationGroupsApi.md#CorpGroupsBulkV1) | **Post** /app/v1/corp-groups | Return groups of multiple corporations.
-[**CorpGroupsV1**](ApplicationGroupsApi.md#CorpGroupsV1) | **Get** /app/v1/corp-groups/{cid} | Return groups of the corporation.
-[**CorpGroupsV2**](ApplicationGroupsApi.md#CorpGroupsV2) | **Get** /app/v2/corp-groups/{cid} | Return groups of the corporation.
-[**GroupMembersV1**](ApplicationGroupsApi.md#GroupMembersV1) | **Get** /app/v1/group-members/{groupId} | Returns the main character IDs from all group members.
-[**GroupsBulkV1**](ApplicationGroupsApi.md#GroupsBulkV1) | **Post** /app/v1/groups | Return groups of multiple players, identified by one of their character IDs.
-[**GroupsV1**](ApplicationGroupsApi.md#GroupsV1) | **Get** /app/v1/groups/{cid} | Return groups of the character&#39;s player account.
-[**GroupsV2**](ApplicationGroupsApi.md#GroupsV2) | **Get** /app/v2/groups/{cid} | Return groups of the character&#39;s player account.
-[**GroupsWithFallbackV1**](ApplicationGroupsApi.md#GroupsWithFallbackV1) | **Get** /app/v1/groups-with-fallback | Returns groups from the character&#39;s account, if available, or the corporation and alliance.
+[**AllianceGroupsBulkV1**](ApplicationGroupsAPI.md#AllianceGroupsBulkV1) | **Post** /app/v1/alliance-groups | Return groups of multiple alliances.
+[**AllianceGroupsV1**](ApplicationGroupsAPI.md#AllianceGroupsV1) | **Get** /app/v1/alliance-groups/{aid} | Return groups of the alliance.
+[**AllianceGroupsV2**](ApplicationGroupsAPI.md#AllianceGroupsV2) | **Get** /app/v2/alliance-groups/{aid} | Return groups of the alliance.
+[**CorpGroupsBulkV1**](ApplicationGroupsAPI.md#CorpGroupsBulkV1) | **Post** /app/v1/corp-groups | Return groups of multiple corporations.
+[**CorpGroupsV1**](ApplicationGroupsAPI.md#CorpGroupsV1) | **Get** /app/v1/corp-groups/{cid} | Return groups of the corporation.
+[**CorpGroupsV2**](ApplicationGroupsAPI.md#CorpGroupsV2) | **Get** /app/v2/corp-groups/{cid} | Return groups of the corporation.
+[**GroupMembersV1**](ApplicationGroupsAPI.md#GroupMembersV1) | **Get** /app/v1/group-members/{groupId} | Returns the main character IDs from all group members.
+[**GroupsBulkV1**](ApplicationGroupsAPI.md#GroupsBulkV1) | **Post** /app/v1/groups | Return groups of multiple players, identified by one of their character IDs.
+[**GroupsV1**](ApplicationGroupsAPI.md#GroupsV1) | **Get** /app/v1/groups/{cid} | Return groups of the character&#39;s player account.
+[**GroupsV2**](ApplicationGroupsAPI.md#GroupsV2) | **Get** /app/v2/groups/{cid} | Return groups of the character&#39;s player account.
+[**GroupsWithFallbackV1**](ApplicationGroupsAPI.md#GroupsWithFallbackV1) | **Get** /app/v1/groups-with-fallback | Returns groups from the character&#39;s account, if available, or the corporation and alliance.
 
 
 
@@ -32,24 +32,24 @@ Return groups of multiple alliances.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | EVE alliance IDs array.
+	requestBody := []int32{int32(123)} // []int32 | EVE alliance IDs array.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.AllianceGroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.AllianceGroupsBulkV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `AllianceGroupsBulkV1`: []Alliance
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.AllianceGroupsBulkV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.AllianceGroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.AllianceGroupsBulkV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AllianceGroupsBulkV1`: []Alliance
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.AllianceGroupsBulkV1`: %v\n", resp)
 }
 ```
 
@@ -98,24 +98,24 @@ Return groups of the alliance.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    aid := int32(56) // int32 | EVE alliance ID.
+	aid := int32(56) // int32 | EVE alliance ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.AllianceGroupsV1(context.Background(), aid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.AllianceGroupsV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `AllianceGroupsV1`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.AllianceGroupsV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.AllianceGroupsV1(context.Background(), aid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.AllianceGroupsV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AllianceGroupsV1`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.AllianceGroupsV1`: %v\n", resp)
 }
 ```
 
@@ -168,24 +168,24 @@ Return groups of the alliance.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    aid := int32(56) // int32 | EVE alliance ID.
+	aid := int32(56) // int32 | EVE alliance ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.AllianceGroupsV2(context.Background(), aid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.AllianceGroupsV2``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `AllianceGroupsV2`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.AllianceGroupsV2`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.AllianceGroupsV2(context.Background(), aid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.AllianceGroupsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AllianceGroupsV2`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.AllianceGroupsV2`: %v\n", resp)
 }
 ```
 
@@ -238,24 +238,24 @@ Return groups of multiple corporations.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | EVE corporation IDs array.
+	requestBody := []int32{int32(123)} // []int32 | EVE corporation IDs array.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.CorpGroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.CorpGroupsBulkV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CorpGroupsBulkV1`: []Corporation
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.CorpGroupsBulkV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.CorpGroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.CorpGroupsBulkV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CorpGroupsBulkV1`: []Corporation
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.CorpGroupsBulkV1`: %v\n", resp)
 }
 ```
 
@@ -304,24 +304,24 @@ Return groups of the corporation.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE corporation ID.
+	cid := int32(56) // int32 | EVE corporation ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.CorpGroupsV1(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.CorpGroupsV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CorpGroupsV1`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.CorpGroupsV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.CorpGroupsV1(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.CorpGroupsV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CorpGroupsV1`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.CorpGroupsV1`: %v\n", resp)
 }
 ```
 
@@ -374,24 +374,24 @@ Return groups of the corporation.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE corporation ID.
+	cid := int32(56) // int32 | EVE corporation ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.CorpGroupsV2(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.CorpGroupsV2``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `CorpGroupsV2`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.CorpGroupsV2`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.CorpGroupsV2(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.CorpGroupsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CorpGroupsV2`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.CorpGroupsV2`: %v\n", resp)
 }
 ```
 
@@ -444,25 +444,25 @@ Returns the main character IDs from all group members.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    groupId := int32(56) // int32 | Group ID.
-    corporation := int32(56) // int32 | Limit to characters that are a member of this corporation. (optional)
+	groupId := int32(56) // int32 | Group ID.
+	corporation := int32(56) // int32 | Limit to characters that are a member of this corporation. (optional)
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.GroupMembersV1(context.Background(), groupId).Corporation(corporation).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.GroupMembersV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GroupMembersV1`: []int32
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.GroupMembersV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupMembersV1(context.Background(), groupId).Corporation(corporation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupMembersV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupMembersV1`: []int32
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupMembersV1`: %v\n", resp)
 }
 ```
 
@@ -516,24 +516,24 @@ Return groups of multiple players, identified by one of their character IDs.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
+	requestBody := []int32{int32(123)} // []int32 | EVE character IDs array.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.GroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.GroupsBulkV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GroupsBulkV1`: []CharacterGroups
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.GroupsBulkV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupsBulkV1(context.Background()).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupsBulkV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupsBulkV1`: []CharacterGroups
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupsBulkV1`: %v\n", resp)
 }
 ```
 
@@ -582,24 +582,24 @@ Return groups of the character's player account.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE character ID.
+	cid := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.GroupsV1(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.GroupsV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GroupsV1`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.GroupsV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupsV1(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupsV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupsV1`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupsV1`: %v\n", resp)
 }
 ```
 
@@ -652,24 +652,24 @@ Return groups of the character's player account.
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    cid := int32(56) // int32 | EVE character ID.
+	cid := int32(56) // int32 | EVE character ID.
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.GroupsV2(context.Background(), cid).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.GroupsV2``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GroupsV2`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.GroupsV2`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupsV2(context.Background(), cid).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupsV2`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupsV2`: %v\n", resp)
 }
 ```
 
@@ -722,26 +722,26 @@ Returns groups from the character's account, if available, or the corporation an
 package main
 
 import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "github.com/bravecollective/neucore-api-go"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
 )
 
 func main() {
-    character := int32(56) // int32 | EVE character ID.
-    corporation := int32(56) // int32 | EVE corporation ID.
-    alliance := int32(56) // int32 | EVE alliance ID. (optional)
+	character := int32(56) // int32 | EVE character ID.
+	corporation := int32(56) // int32 | EVE corporation ID.
+	alliance := int32(56) // int32 | EVE alliance ID. (optional)
 
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApplicationGroupsApi.GroupsWithFallbackV1(context.Background()).Character(character).Corporation(corporation).Alliance(alliance).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsApi.GroupsWithFallbackV1``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GroupsWithFallbackV1`: []Group
-    fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsApi.GroupsWithFallbackV1`: %v\n", resp)
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupsWithFallbackV1(context.Background()).Character(character).Corporation(corporation).Alliance(alliance).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupsWithFallbackV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupsWithFallbackV1`: []Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupsWithFallbackV1`: %v\n", resp)
 }
 ```
 
