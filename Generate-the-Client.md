@@ -22,7 +22,7 @@
   java -jar openapi-generator-cli-$GENERATOR_VERSION.jar generate -i application-api-3.yml -g go -c openapi-config.json
   ```
 
-- Add the directories `lib` and `docs`:
+- Add the `*.go` files and `docs` directory:
   ```shell
   git add *.go docs
   ```
