@@ -1,4 +1,4 @@
-# PlayerWithCharcterId
+# PlayerWithCharacterId
 
 ## Properties
 
@@ -10,79 +10,79 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewPlayerWithCharcterId
+### NewPlayerWithCharacterId
 
-`func NewPlayerWithCharcterId(id int32, name string, characterId int32, ) *PlayerWithCharcterId`
+`func NewPlayerWithCharacterId(id int32, name string, characterId int32, ) *PlayerWithCharacterId`
 
-NewPlayerWithCharcterId instantiates a new PlayerWithCharcterId object
+NewPlayerWithCharacterId instantiates a new PlayerWithCharacterId object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewPlayerWithCharcterIdWithDefaults
+### NewPlayerWithCharacterIdWithDefaults
 
-`func NewPlayerWithCharcterIdWithDefaults() *PlayerWithCharcterId`
+`func NewPlayerWithCharacterIdWithDefaults() *PlayerWithCharacterId`
 
-NewPlayerWithCharcterIdWithDefaults instantiates a new PlayerWithCharcterId object
+NewPlayerWithCharacterIdWithDefaults instantiates a new PlayerWithCharacterId object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *PlayerWithCharcterId) GetId() int32`
+`func (o *PlayerWithCharacterId) GetId() int32`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *PlayerWithCharcterId) GetIdOk() (*int32, bool)`
+`func (o *PlayerWithCharacterId) GetIdOk() (*int32, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *PlayerWithCharcterId) SetId(v int32)`
+`func (o *PlayerWithCharacterId) SetId(v int32)`
 
 SetId sets Id field to given value.
 
 
 ### GetName
 
-`func (o *PlayerWithCharcterId) GetName() string`
+`func (o *PlayerWithCharacterId) GetName() string`
 
 GetName returns the Name field if non-nil, zero value otherwise.
 
 ### GetNameOk
 
-`func (o *PlayerWithCharcterId) GetNameOk() (*string, bool)`
+`func (o *PlayerWithCharacterId) GetNameOk() (*string, bool)`
 
 GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetName
 
-`func (o *PlayerWithCharcterId) SetName(v string)`
+`func (o *PlayerWithCharacterId) SetName(v string)`
 
 SetName sets Name field to given value.
 
 
 ### GetCharacterId
 
-`func (o *PlayerWithCharcterId) GetCharacterId() int32`
+`func (o *PlayerWithCharacterId) GetCharacterId() int32`
 
 GetCharacterId returns the CharacterId field if non-nil, zero value otherwise.
 
 ### GetCharacterIdOk
 
-`func (o *PlayerWithCharcterId) GetCharacterIdOk() (*int32, bool)`
+`func (o *PlayerWithCharacterId) GetCharacterIdOk() (*int32, bool)`
 
 GetCharacterIdOk returns a tuple with the CharacterId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCharacterId
 
-`func (o *PlayerWithCharcterId) SetCharacterId(v int32)`
+`func (o *PlayerWithCharacterId) SetCharacterId(v int32)`
 
 SetCharacterId sets CharacterId field to given value.
 

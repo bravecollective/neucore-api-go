@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **CorporationName** | Pointer to **string** | Corporation of main character (API: not included by default) | [optional] 
 **AllianceName** | Pointer to **string** | Alliance of main character (API: not included by default) | [optional] 
 **Id** | **NullableInt32** |  | 
-**Name** | **string** | A name for the player.  This is the EVE character name of the current main character or of the last main character if there is currently none. | 
+**Name** | **string** | A name for the player.  This is the EVE character name of the current main character or the most recent main character, if there isn&#39;t one at the moment. | 
 **Status** | Pointer to **string** | Player account status. | [optional] 
 **Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorisation. | [optional] 
 **Characters** | Pointer to [**[]Character**](Character.md) |  | [optional] 

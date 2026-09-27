@@ -784,7 +784,7 @@ Name | Type | Description  | Notes
 
 ## PlayersV1
 
-> []PlayerWithCharcterId PlayersV1(ctx).RequestBody(requestBody).Execute()
+> []PlayerWithCharacterId PlayersV1(ctx).RequestBody(requestBody).Execute()
 
 Returns player accounts identified by character IDs. Can contain the same player several times.
 
@@ -812,7 +812,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.PlayersV1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PlayersV1`: []PlayerWithCharcterId
+	// response from `PlayersV1`: []PlayerWithCharacterId
 	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.PlayersV1`: %v\n", resp)
 }
 ```
@@ -832,7 +832,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]PlayerWithCharcterId**](PlayerWithCharcterId.md)
+[**[]PlayerWithCharacterId**](PlayerWithCharacterId.md)
 
 ### Authorization
 

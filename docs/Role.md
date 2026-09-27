@@ -17,6 +17,8 @@
 
 * `APP_ESI_TOKEN` (value: `"app-esi-token"`)
 
+* `APP_MCP` (value: `"app-mcp"`)
+
 * `USER` (value: `"user"`)
 
 * `USER_ADMIN` (value: `"user-admin"`)

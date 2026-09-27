@@ -6,6 +6,7 @@ api_application.go
 api_application_characters.go
 api_application_esi.go
 api_application_groups.go
+api_application_mcp.go
 api_application_tracking.go
 client.go
 configuration.go
@@ -15,6 +16,7 @@ docs/ApplicationAPI.md
 docs/ApplicationCharactersAPI.md
 docs/ApplicationESIAPI.md
 docs/ApplicationGroupsAPI.md
+docs/ApplicationMCPAPI.md
 docs/ApplicationTrackingAPI.md
 docs/Character.md
 docs/CharacterGroups.md
@@ -33,7 +35,7 @@ docs/HourlyAppRequests.md
 docs/MonthlyAppRequests.md
 docs/Player.md
 docs/PlayerLoginStatistics.md
-docs/PlayerWithCharcterId.md
+docs/PlayerWithCharacterId.md
 docs/Plugin.md
 docs/PluginConfigurationDatabase.md
 docs/PluginConfigurationFile.md
@@ -68,7 +70,7 @@ model_hourly_app_requests.go
 model_monthly_app_requests.go
 model_player.go
 model_player_login_statistics.go
-model_player_with_charcter_id.go
+model_player_with_character_id.go
 model_plugin.go
 model_plugin_configuration_database.go
 model_plugin_configuration_file.go
@@ -82,4 +84,5 @@ model_total_daily_app_requests.go
 model_total_monthly_app_requests.go
 model_watchlist.go
 response.go
+test/api_application_mcp_test.go
 utils.go

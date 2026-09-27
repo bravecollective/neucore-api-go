@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 2.14.0
+  version: 3.0.0
 servers:
 - url: https://localhost/api
 tags:
@@ -11,6 +11,7 @@ tags:
 - name: Application - Characters
 - name: Application - ESI
 - name: Application - Groups
+- name: Application - MCP
 - name: Application - Tracking
 paths:
   /app/v1/show:
@@ -170,7 +171,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: "#/components/schemas/PlayerWithCharcterId"
+                  $ref: "#/components/schemas/PlayerWithCharacterId"
                 type: array
           description: One entry for each character ID that was provided and found.
         "400":
@@ -911,12 +912,12 @@ paths:
         \ required.<br> Public ESI routes are not allowed.<br>The following headers\
         \ from ESI are passed through to the response if they exist: Content-Type,\
         \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
-        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, X-Pages, X-Compatibility-Date,\
-        \ warning, Warning, Retry-After.<br>The HTTP status code from ESI is also\
-        \ passed through, so there may be more than the documented ones.<br>The ESI\
-        \ path and query parameters can alternatively be appended to the path of this\
-        \ endpoint, this allows using OpenAPI clients generated for the EVE API (ESI),\
-        \ see doc/api-examples for more."
+        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
+        \ X-Pages, before, after, X-Compatibility-Date, Warning. <br>The HTTP status\
+        \ code from ESI is also passed through, so there may be more than the documented\
+        \ ones.<br>The ESI path and query parameters can alternatively be appended\
+        \ to the path of this endpoint, this allows using OpenAPI clients generated\
+        \ for the EVE API (ESI), see doc/api-examples for more."
       operationId: esiV2
       parameters:
       - description: The EVE character ID those token should be used. Has priority
@@ -1662,6 +1663,73 @@ paths:
       summary: Returns the main character IDs from all group members.
       tags:
       - Application - Groups
+  /app/v1/mcp:
+    post:
+      description: "Needs role: app-mcp."
+      operationId: mcpV1
+      parameters:
+      - description: "The MCP protocol version for this request (e.g., \"2026-07-28\"\
+          )."
+        explode: false
+        in: header
+        name: MCP-Protocol-Version
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "Must mirror the JSON-RPC method in the request body (e.g., \"\
+          tools/list\", \"tools/call\", \"server/discover\")."
+        explode: false
+        in: header
+        name: Mcp-Method
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "Required for tools/call and prompts/get: mirrors the tool or\
+          \ prompt name from the body."
+        explode: false
+        in: header
+        name: Mcp-Name
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema: {}
+        description: JSON encoded MCP request body.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: MCP response.
+        "204":
+          description: Accepted. No outgoing messages at this time.
+        "400":
+          description: "Bad Request (e.g., unsupported protocol version)."
+        "403":
+          description: Not authorized.
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Too Many Requests.
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Server error.
+      security:
+      - BearerAuth: []
+      summary: The Neucore MCP server.
+      tags:
+      - Application - MCP
   /app/v1/corporation/{id}/member-tracking:
     get:
       description: "Needs role: app-tracking"
@@ -1727,7 +1795,7 @@ paths:
       - Application - Tracking
 components:
   schemas:
-    PlayerWithCharcterId:
+    PlayerWithCharacterId:
       example:
         id: 0
         name: name
@@ -3385,8 +3453,8 @@ components:
           description: |-
             A name for the player.
 
-            This is the EVE character name of the current main character or of
-            the last main character if there is currently none.
+            This is the EVE character name of the current main character or the most recent main
+            character, if there isn't one at the moment.
           type: string
         status:
           description: Player account status.
@@ -3509,6 +3577,7 @@ components:
       - app-esi-login
       - app-esi-proxy
       - app-esi-token
+      - app-mcp
       - user
       - user-admin
       - user-manager
