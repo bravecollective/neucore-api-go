@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 3.0.0
+  version: 3.2.0
 servers:
 - url: https://localhost/api
 tags:
@@ -1896,7 +1896,7 @@ components:
             name: name
             ticker: ticker
             alliance:
-              id: 2
+              id: 5
               name: name
               ticker: ticker
               groups:
@@ -2151,7 +2151,7 @@ components:
     Alliance:
       description: EVE Alliance.
       example:
-        id: 2
+        id: 5
         name: name
         ticker: ticker
         groups:
@@ -2230,6 +2230,100 @@ components:
           eveRoles:
           - eveRoles
           - eveRoles
+        corporations:
+        - id: 5
+          name: name
+          ticker: ticker
+          alliance:
+            id: 5
+            name: name
+            ticker: ticker
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+          autoAllowlist: true
+        - id: 5
+          name: name
+          ticker: ticker
+          alliance:
+            id: 5
+            name: name
+            ticker: ticker
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+          groups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+          autoAllowlist: true
+        accessGroups:
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
+        - id: 6
+          name: name
+          description: description
+          visibility: private
+          autoAccept: true
+          isDefault: true
+          isAutoManaged: true
       properties:
         id:
           description: App ID
@@ -2253,6 +2347,16 @@ components:
         eveLogins:
           items:
             $ref: "#/components/schemas/EveLogin"
+          type: array
+        corporations:
+          description: Corporations for which app access should be restricted.
+          items:
+            $ref: "#/components/schemas/Corporation"
+          type: array
+        accessGroups:
+          description: Access groups of the app.
+          items:
+            $ref: "#/components/schemas/Group"
           type: array
       required:
       - id
@@ -2292,7 +2396,7 @@ components:
           name: name
           ticker: ticker
           alliance:
-            id: 2
+            id: 5
             name: name
             ticker: ticker
             groups:
@@ -2408,7 +2512,7 @@ components:
         name: name
         ticker: ticker
         alliance:
-          id: 2
+          id: 5
           name: name
           ticker: ticker
           groups:
@@ -2539,7 +2643,7 @@ components:
               name: name
               ticker: ticker
               alliance:
-                id: 2
+                id: 5
                 name: name
                 ticker: ticker
                 groups:
@@ -2611,7 +2715,7 @@ components:
               name: name
               ticker: ticker
               alliance:
-                id: 2
+                id: 5
                 name: name
                 ticker: ticker
                 groups:
@@ -2717,6 +2821,100 @@ components:
               eveRoles:
               - eveRoles
               - eveRoles
+            corporations:
+            - id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 5
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            - id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 5
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            accessGroups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
           - id: 0
             name: name
             roles:
@@ -2752,6 +2950,100 @@ components:
               eveRoles:
               - eveRoles
               - eveRoles
+            corporations:
+            - id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 5
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            - id: 5
+              name: name
+              ticker: ticker
+              alliance:
+                id: 5
+                name: name
+                ticker: ticker
+                groups:
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+                - id: 6
+                  name: name
+                  description: description
+                  visibility: private
+                  autoAccept: true
+                  isDefault: true
+                  isAutoManaged: true
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+              autoAllowlist: true
+            accessGroups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
           removedCharacters:
           - newPlayerId: 5
             newPlayerName: newPlayerName
@@ -2831,7 +3123,7 @@ components:
             name: name
             ticker: ticker
             alliance:
-              id: 2
+              id: 5
               name: name
               ticker: ticker
               groups:
@@ -3184,7 +3476,7 @@ components:
             name: name
             ticker: ticker
             alliance:
-              id: 2
+              id: 5
               name: name
               ticker: ticker
               groups:
@@ -3256,7 +3548,7 @@ components:
             name: name
             ticker: ticker
             alliance:
-              id: 2
+              id: 5
               name: name
               ticker: ticker
               groups:
@@ -3362,6 +3654,100 @@ components:
             eveRoles:
             - eveRoles
             - eveRoles
+          corporations:
+          - id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 5
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          - id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 5
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          accessGroups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
         - id: 0
           name: name
           roles:
@@ -3397,6 +3783,100 @@ components:
             eveRoles:
             - eveRoles
             - eveRoles
+          corporations:
+          - id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 5
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          - id: 5
+            name: name
+            ticker: ticker
+            alliance:
+              id: 5
+              name: name
+              ticker: ticker
+              groups:
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+              - id: 6
+                name: name
+                description: description
+                visibility: private
+                autoAccept: true
+                isDefault: true
+                isAutoManaged: true
+            groups:
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            - id: 6
+              name: name
+              description: description
+              visibility: private
+              autoAccept: true
+              isDefault: true
+              isAutoManaged: true
+            trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
+            autoAllowlist: true
+          accessGroups:
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
+          - id: 6
+            name: name
+            description: description
+            visibility: private
+            autoAccept: true
+            isDefault: true
+            isAutoManaged: true
         removedCharacters:
         - newPlayerId: 5
           newPlayerName: newPlayerName

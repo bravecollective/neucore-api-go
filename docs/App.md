@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **Roles** | Pointer to [**[]Role**](Role.md) | Roles for authorisation. | [optional] 
 **Groups** | Pointer to [**[]Group**](Group.md) | Groups the app can see. | [optional] 
 **EveLogins** | Pointer to [**[]EveLogin**](EveLogin.md) |  | [optional] 
+**Corporations** | Pointer to [**[]Corporation**](Corporation.md) | Corporations for which app access should be restricted. | [optional] 
+**AccessGroups** | Pointer to [**[]Group**](Group.md) | Access groups of the app. | [optional] 
 
 ## Methods
 
@@ -163,6 +165,56 @@ SetEveLogins sets EveLogins field to given value.
 `func (o *App) HasEveLogins() bool`
 
 HasEveLogins returns a boolean if a field has been set.
+
+### GetCorporations
+
+`func (o *App) GetCorporations() []Corporation`
+
+GetCorporations returns the Corporations field if non-nil, zero value otherwise.
+
+### GetCorporationsOk
+
+`func (o *App) GetCorporationsOk() (*[]Corporation, bool)`
+
+GetCorporationsOk returns a tuple with the Corporations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCorporations
+
+`func (o *App) SetCorporations(v []Corporation)`
+
+SetCorporations sets Corporations field to given value.
+
+### HasCorporations
+
+`func (o *App) HasCorporations() bool`
+
+HasCorporations returns a boolean if a field has been set.
+
+### GetAccessGroups
+
+`func (o *App) GetAccessGroups() []Group`
+
+GetAccessGroups returns the AccessGroups field if non-nil, zero value otherwise.
+
+### GetAccessGroupsOk
+
+`func (o *App) GetAccessGroupsOk() (*[]Group, bool)`
+
+GetAccessGroupsOk returns a tuple with the AccessGroups field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessGroups
+
+`func (o *App) SetAccessGroups(v []Group)`
+
+SetAccessGroups sets AccessGroups field to given value.
+
+### HasAccessGroups
+
+`func (o *App) HasAccessGroups() bool`
+
+HasAccessGroups returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

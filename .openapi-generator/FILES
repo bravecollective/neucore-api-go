@@ -84,5 +84,4 @@ model_total_daily_app_requests.go
 model_total_monthly_app_requests.go
 model_watchlist.go
 response.go
-test/api_application_mcp_test.go
 utils.go
