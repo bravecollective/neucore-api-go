@@ -11,6 +11,8 @@
 
 * `APP_TRACKING` (value: `"app-tracking"`)
 
+* `APP_SERVICES` (value: `"app-services"`)
+
 * `APP_ESI_LOGIN` (value: `"app-esi-login"`)
 
 * `APP_ESI_PROXY` (value: `"app-esi-proxy"`)
@@ -19,6 +21,16 @@
 
 * `APP_MCP` (value: `"app-mcp"`)
 
+* `APP_MCP_CHARS` (value: `"app-mcp-chars"`)
+
+* `APP_MCP_GROUPS` (value: `"app-mcp-groups"`)
+
+* `APP_MCP_SERVICES` (value: `"app-mcp-services"`)
+
+* `APP_MCP_TRACKING` (value: `"app-mcp-tracking"`)
+
+* `APP_MCP_ESI_PROXY` (value: `"app-mcp-esi-proxy"`)
+
 * `USER` (value: `"user"`)
 
 * `USER_ADMIN` (value: `"user-admin"`)
@@ -26,6 +38,8 @@
 * `USER_MANAGER` (value: `"user-manager"`)
 
 * `USER_CHARS` (value: `"user-chars"`)
+
+* `USER_ADMIN2` (value: `"user-admin"`)
 
 * `GROUP_ADMIN` (value: `"group-admin"`)
 

@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 3.2.0
+  version: 3.5.0
 servers:
 - url: https://localhost/api
 tags:
@@ -376,6 +376,45 @@ paths:
       - BearerAuth: []
       summary: Returns the player account to which the character ID belongs with all
         characters.
+      tags:
+      - Application - Characters
+  /app/v1/service-accounts/{characterId}:
+    get:
+      description: "Needs role: app-services.<br>Only accounts from active service\
+        \ plugins are returned, which can be none."
+      operationId: serviceAccountsV1
+      parameters:
+      - description: EVE character ID of any character of the player account.
+        explode: false
+        in: path
+        name: characterId
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ServiceAccount"
+                type: array
+          description: The service accounts of the player account.
+        "403":
+          description: Not authorized.
+        "404":
+          description: Character not found.
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: Returns the service accounts of the player account to which the character
+        ID belongs.
       tags:
       - Application - Characters
   /app/v1/removed-characters/{characterId}:
@@ -913,11 +952,11 @@ paths:
         \ from ESI are passed through to the response if they exist: Content-Type,\
         \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
         \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
-        \ X-Pages, before, after, X-Compatibility-Date, Warning. <br>The HTTP status\
-        \ code from ESI is also passed through, so there may be more than the documented\
-        \ ones.<br>The ESI path and query parameters can alternatively be appended\
-        \ to the path of this endpoint, this allows using OpenAPI clients generated\
-        \ for the EVE API (ESI), see doc/api-examples for more."
+        \ X-Pages, X-Compatibility-Date, Warning. <br>The HTTP status code from ESI\
+        \ is also passed through, so there may be more than the documented ones.<br>The\
+        \ ESI path and query parameters can alternatively be appended to the path\
+        \ of this endpoint, this allows using OpenAPI clients generated for the EVE\
+        \ API (ESI), see doc/api-examples for more."
       operationId: esiV2
       parameters:
       - description: The EVE character ID those token should be used. Has priority
@@ -1665,7 +1704,9 @@ paths:
       - Application - Groups
   /app/v1/mcp:
     post:
-      description: "Needs role: app-mcp."
+      description: "Needs role: app-mcp.<br>Some tools need an additional role: app-mcp-chars,\
+        \ app-mcp-groups, app-mcp-services, app-mcp-tracking or app-mcp-esi-proxy.\
+        \ See doc/MCP-Server.md for the mapping."
       operationId: mcpV1
       parameters:
       - description: "The MCP protocol version for this request (e.g., \"2026-07-28\"\
@@ -2049,31 +2090,31 @@ components:
         types:
           description: Not part of the file but will be set when the plugin implementation
             is loaded.
-          enum:
-          - general
-          - service
           items:
+            enum:
+            - general
+            - service
             type: string
           type: array
         oneAccount:
           type: boolean
         properties:
-          enum:
-          - username
-          - password
-          - email
-          - status
-          - name
           items:
+            enum:
+            - username
+            - password
+            - email
+            - status
+            - name
             type: string
           type: array
         showPassword:
           type: boolean
         actions:
-          enum:
-          - update-account
-          - reset-password
           items:
+            enum:
+            - update-account
+            - reset-password
             type: string
           type: array
       required:
@@ -2114,7 +2155,8 @@ components:
       example:
         serviceId: 0
         serviceName: serviceName
-        characterId: 6
+        playerId: 6
+        characterId: 1
         username: username
         status: Pending
         name: name
@@ -2123,6 +2165,8 @@ components:
           type: integer
         serviceName:
           type: string
+        playerId:
+          type: integer
         characterId:
           format: int64
           type: integer
@@ -2143,6 +2187,7 @@ components:
       required:
       - characterId
       - name
+      - playerId
       - serviceId
       - serviceName
       - status
@@ -2588,20 +2633,23 @@ components:
         \ not contain corporation."
       example:
         player:
+          hasPassword: true
           serviceAccounts:
           - serviceId: 0
             serviceName: serviceName
-            characterId: 6
+            playerId: 6
+            characterId: 1
             username: username
             status: Pending
             name: name
           - serviceId: 0
             serviceName: serviceName
-            characterId: 6
+            playerId: 6
+            characterId: 1
             username: username
             status: Pending
             name: name
-          characterId: 1
+          characterId: 5
           corporationName: corporationName
           allianceName: allianceName
           id: 5
@@ -3045,35 +3093,35 @@ components:
               isDefault: true
               isAutoManaged: true
           removedCharacters:
-          - newPlayerId: 5
+          - newPlayerId: 2
             newPlayerName: newPlayerName
             player: null
-            characterId: 2
+            characterId: 7
             characterName: characterName
             removedDate: 2000-01-23T04:56:07.000+00:00
             reason: moved
             deletedBy: null
-          - newPlayerId: 5
+          - newPlayerId: 2
             newPlayerName: newPlayerName
             player: null
-            characterId: 2
+            characterId: 7
             characterName: characterName
             removedDate: 2000-01-23T04:56:07.000+00:00
             reason: moved
             deletedBy: null
           incomingCharacters:
-          - newPlayerId: 5
+          - newPlayerId: 2
             newPlayerName: newPlayerName
             player: null
-            characterId: 2
+            characterId: 7
             characterName: characterName
             removedDate: 2000-01-23T04:56:07.000+00:00
             reason: moved
             deletedBy: null
-          - newPlayerId: 5
+          - newPlayerId: 2
             newPlayerName: newPlayerName
             player: null
-            characterId: 2
+            characterId: 7
             characterName: characterName
             removedDate: 2000-01-23T04:56:07.000+00:00
             reason: moved
@@ -3421,20 +3469,23 @@ components:
       type: object
     Player:
       example:
+        hasPassword: true
         serviceAccounts:
         - serviceId: 0
           serviceName: serviceName
-          characterId: 6
+          playerId: 6
+          characterId: 1
           username: username
           status: Pending
           name: name
         - serviceId: 0
           serviceName: serviceName
-          characterId: 6
+          playerId: 6
+          characterId: 1
           username: username
           status: Pending
           name: name
-        characterId: 1
+        characterId: 5
         corporationName: corporationName
         allianceName: allianceName
         id: 5
@@ -3878,40 +3929,43 @@ components:
             isDefault: true
             isAutoManaged: true
         removedCharacters:
-        - newPlayerId: 5
+        - newPlayerId: 2
           newPlayerName: newPlayerName
           player: null
-          characterId: 2
+          characterId: 7
           characterName: characterName
           removedDate: 2000-01-23T04:56:07.000+00:00
           reason: moved
           deletedBy: null
-        - newPlayerId: 5
+        - newPlayerId: 2
           newPlayerName: newPlayerName
           player: null
-          characterId: 2
+          characterId: 7
           characterName: characterName
           removedDate: 2000-01-23T04:56:07.000+00:00
           reason: moved
           deletedBy: null
         incomingCharacters:
-        - newPlayerId: 5
+        - newPlayerId: 2
           newPlayerName: newPlayerName
           player: null
-          characterId: 2
+          characterId: 7
           characterName: characterName
           removedDate: 2000-01-23T04:56:07.000+00:00
           reason: moved
           deletedBy: null
-        - newPlayerId: 5
+        - newPlayerId: 2
           newPlayerName: newPlayerName
           player: null
-          characterId: 2
+          characterId: 7
           characterName: characterName
           removedDate: 2000-01-23T04:56:07.000+00:00
           reason: moved
           deletedBy: null
       properties:
+        hasPassword:
+          description: Whether a password for password login has been set.
+          type: boolean
         serviceAccounts:
           description: "External service accounts (API: not included by default)"
           items:
@@ -3999,10 +4053,10 @@ components:
       type: object
     RemovedCharacter:
       example:
-        newPlayerId: 5
+        newPlayerId: 2
         newPlayerName: newPlayerName
         player: null
-        characterId: 2
+        characterId: 7
         characterName: characterName
         removedDate: 2000-01-23T04:56:07.000+00:00
         reason: moved
@@ -4054,14 +4108,21 @@ components:
       - app-groups
       - app-chars
       - app-tracking
+      - app-services
       - app-esi-login
       - app-esi-proxy
       - app-esi-token
       - app-mcp
+      - app-mcp-chars
+      - app-mcp-groups
+      - app-mcp-services
+      - app-mcp-tracking
+      - app-mcp-esi-proxy
       - user
       - user-admin
       - user-manager
       - user-chars
+      - user-admin
       - group-admin
       - group-manager
       - app-admin

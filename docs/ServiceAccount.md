@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ServiceId** | **int32** |  | 
 **ServiceName** | **string** |  | 
+**PlayerId** | **int32** |  | 
 **CharacterId** | **int64** |  | 
 **Username** | **NullableString** |  | 
 **Status** | **NullableString** |  | 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewServiceAccount
 
-`func NewServiceAccount(serviceId int32, serviceName string, characterId int64, username NullableString, status NullableString, name NullableString, ) *ServiceAccount`
+`func NewServiceAccount(serviceId int32, serviceName string, playerId int32, characterId int64, username NullableString, status NullableString, name NullableString, ) *ServiceAccount`
 
 NewServiceAccount instantiates a new ServiceAccount object
 This constructor will assign default values to properties that have it defined,
@@ -68,6 +69,26 @@ and a boolean to check if the value has been set.
 `func (o *ServiceAccount) SetServiceName(v string)`
 
 SetServiceName sets ServiceName field to given value.
+
+
+### GetPlayerId
+
+`func (o *ServiceAccount) GetPlayerId() int32`
+
+GetPlayerId returns the PlayerId field if non-nil, zero value otherwise.
+
+### GetPlayerIdOk
+
+`func (o *ServiceAccount) GetPlayerIdOk() (*int32, bool)`
+
+GetPlayerIdOk returns a tuple with the PlayerId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPlayerId
+
+`func (o *ServiceAccount) SetPlayerId(v int32)`
+
+SetPlayerId sets PlayerId field to given value.
 
 
 ### GetCharacterId

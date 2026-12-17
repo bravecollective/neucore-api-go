@@ -17,6 +17,7 @@ Method | HTTP request | Description
 [**PlayerWithCharactersV1**](ApplicationCharactersAPI.md#PlayerWithCharactersV1) | **Get** /app/v1/player-with-characters/{characterId} | Returns the player account to which the character ID belongs with all characters.
 [**PlayersV1**](ApplicationCharactersAPI.md#PlayersV1) | **Post** /app/v1/players | Returns player accounts identified by character IDs. Can contain the same player several times.
 [**RemovedCharactersV1**](ApplicationCharactersAPI.md#RemovedCharactersV1) | **Get** /app/v1/removed-characters/{characterId} | Returns all characters that were removed from the player account to which the character ID belongs.
+[**ServiceAccountsV1**](ApplicationCharactersAPI.md#ServiceAccountsV1) | **Get** /app/v1/service-accounts/{characterId} | Returns the service accounts of the player account to which the character ID belongs.
 
 
 
@@ -903,6 +904,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**[]RemovedCharacter**](RemovedCharacter.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ServiceAccountsV1
+
+> []ServiceAccount ServiceAccountsV1(ctx, characterId).Execute()
+
+Returns the service accounts of the player account to which the character ID belongs.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
+)
+
+func main() {
+	characterId := int32(56) // int32 | EVE character ID of any character of the player account.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationCharactersAPI.ServiceAccountsV1(context.Background(), characterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationCharactersAPI.ServiceAccountsV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ServiceAccountsV1`: []ServiceAccount
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationCharactersAPI.ServiceAccountsV1`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**characterId** | **int32** | EVE character ID of any character of the player account. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiServiceAccountsV1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**[]ServiceAccount**](ServiceAccount.md)
 
 ### Authorization
 

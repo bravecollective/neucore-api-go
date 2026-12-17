@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**HasPassword** | Pointer to **bool** | Whether a password for password login has been set. | [optional] 
 **ServiceAccounts** | Pointer to [**[]ServiceAccount**](ServiceAccount.md) | External service accounts (API: not included by default) | [optional] 
 **CharacterId** | Pointer to **int32** | ID of main character (API: not included by default) | [optional] 
 **CorporationName** | Pointer to **string** | Corporation of main character (API: not included by default) | [optional] 
@@ -37,6 +38,31 @@ will change when the set of required properties is changed
 NewPlayerWithDefaults instantiates a new Player object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetHasPassword
+
+`func (o *Player) GetHasPassword() bool`
+
+GetHasPassword returns the HasPassword field if non-nil, zero value otherwise.
+
+### GetHasPasswordOk
+
+`func (o *Player) GetHasPasswordOk() (*bool, bool)`
+
+GetHasPasswordOk returns a tuple with the HasPassword field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasPassword
+
+`func (o *Player) SetHasPassword(v bool)`
+
+SetHasPassword sets HasPassword field to given value.
+
+### HasHasPassword
+
+`func (o *Player) HasHasPassword() bool`
+
+HasHasPassword returns a boolean if a field has been set.
 
 ### GetServiceAccounts
 
