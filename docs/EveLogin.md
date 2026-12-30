@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **NullableInt32** |  | 
-**Name** | **string** | Names starting with &#39;core.&#39; are reserved for internal use. | 
-**Description** | **string** |  | 
-**EsiScopes** | **string** |  | 
+**Name** | **string** | Names starting with &#39;core.&#39; are reserved for internal use. | [default to ""]
+**Description** | **string** |  | [default to ""]
+**EsiScopes** | **string** |  | [default to ""]
 **EveRoles** | **[]string** | Maximum length of all roles separated by comma: 1024. | 
 
 ## Methods

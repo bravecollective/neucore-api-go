@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **Character** | Pointer to [**Character**](Character.md) |  | [optional] 
 **MissingCharacterMailSentDate** | Pointer to **NullableTime** | Date and time of the last sent mail. | [optional] 
 **MissingCharacterMailSentResult** | Pointer to **NullableString** | Result of the last sent mail (OK, Blocked, CSPA charge &gt; 0) | [optional] 
-**MissingCharacterMailSentNumber** | Pointer to **int32** | Number of mails sent, is reset when the character is added. | [optional] 
+**MissingCharacterMailSentNumber** | Pointer to **int32** | Number of mails sent, is reset when the character is added. | [optional] [default to 0]
 
 ## Methods
 

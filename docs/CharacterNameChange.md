@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OldName** | **string** |  | 
+**OldName** | **string** |  | [default to ""]
 **ChangeDate** | **NullableTime** |  | 
 
 ## Methods

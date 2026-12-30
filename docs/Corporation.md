@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Alliance** | Pointer to [**Alliance**](Alliance.md) |  | [optional] 
 **Groups** | Pointer to [**[]Group**](Group.md) | Groups for automatic assignment (API: not included by default). | [optional] 
 **TrackingLastUpdate** | Pointer to **NullableTime** | Last update of corporation member tracking data (API: not included by default). | [optional] 
-**AutoAllowlist** | Pointer to **bool** | True if this corporation was automatically placed on the allowlist of a watchlist (API: not included by default). | [optional] 
+**AutoAllowlist** | Pointer to **bool** | True if this corporation was automatically placed on the allowlist of a watchlist (API: not included by default). | [optional] [default to false]
 
 ## Methods
 

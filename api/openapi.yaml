@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 3.6.0
+  version: 3.7.0
 servers:
 - url: https://localhost/api
 tags:
@@ -14,622 +14,6 @@ tags:
 - name: Application - MCP
 - name: Application - Tracking
 paths:
-  /app/v1/esi:
-    get:
-      deprecated: true
-      operationId: esiV1
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The ESI compatibility date. If omitted, the date that Neucore\
-          \ uses for all other purposes is used by default."
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - description: The ESI path and query string (without the datasource parameter).
-        explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - description: The EVE character ID those token should be used from the default
-          login to make the ESI request. Optionally followed by a colon and the name
-          of an EVE login to use an alternative ESI token.
-        explode: true
-        in: query
-        name: datasource
-        required: false
-        schema:
-          type: string
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "The data from ESI.<br> Please note that the JSON schema type\
-            \ can be an object, array or number etc., unfortunately, there is no way\
-            \ to document this."
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: Not modified
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Too many errors, see reason phrase for more."
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-      security:
-      - BearerAuth: []
-      summary: See GET /app/v2/esi. The only difference are the return values in case
-        of errors.
-      tags:
-      - Application - ESI
-    post:
-      deprecated: true
-      operationId: esiPostV1
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The ESI compatibility date. If omitted, the date that Neucore\
-          \ uses for all other purposes is used by default."
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - description: The ESI path and query string (without the datasource parameter).
-        explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - description: The EVE character ID those token should be used from the default
-          login to make the ESI request. Optionally followed by a colon and the name
-          of an EVE login to use an alternative ESI token.
-        explode: true
-        in: query
-        name: datasource
-        required: false
-        schema:
-          type: string
-        style: form
-      requestBody:
-        content:
-          text/plain:
-            schema:
-              type: string
-        description: ""
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "The data from ESI.<br> Please note that the JSON schema type\
-            \ can be an object, array or number etc., unfortunately, there is no way\
-            \ to document this."
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: Not modified
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Too many errors, see reason phrase for more."
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-      security:
-      - BearerAuth: []
-      summary: See POST /app/v2/esi. The only difference are the return values in
-        case of errors.
-      tags:
-      - Application - ESI
-  /app/v2/esi:
-    get:
-      description: "Needs role: app-esi-proxy<br>Either the header 'Neucore-EveCharacter'\
-        \ and optionally 'Neucore-EveLogin' or the query parameter 'datasource' is\
-        \ required.<br> Public ESI routes are not allowed.<br>The following headers\
-        \ from ESI are passed through to the response if they exist: Content-Type,\
-        \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
-        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
-        \ X-Pages, X-Compatibility-Date, Warning. <br>The HTTP status code from ESI\
-        \ is also passed through, so there may be more than the documented ones.<br>The\
-        \ ESI path and query parameters can alternatively be appended to the path\
-        \ of this endpoint, this allows using OpenAPI clients generated for the EVE\
-        \ API (ESI), see doc/api-examples for more."
-      operationId: esiV2
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The ESI compatibility date. If omitted, the date that Neucore\
-          \ uses for all other purposes is used by default."
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - description: The ESI path and query string (without the datasource parameter).
-        explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - description: The EVE character ID those token should be used from the default
-          login to make the ESI request. Optionally followed by a colon and the name
-          of an EVE login to use an alternative ESI token.
-        explode: true
-        in: query
-        name: datasource
-        required: false
-        schema:
-          type: string
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "The data from ESI.<br> Please note that the JSON schema type\
-            \ can be an object, array or number etc., unfortunately, there is no way\
-            \ to document this."
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: Not modified
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Bad request, see reason phrase and/or body for more."
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Unauthorized
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Forbidden
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Error limited
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "An ESI limit was reached, see body for details. The minimum\
-            \ of seconds to try again."
-          headers:
-            Retry-After:
-              description: Delay in seconds.
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Internal server error
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Service unavailable
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Gateway timeout
-      security:
-      - BearerAuth: []
-      summary: Makes an ESI GET request on behalf on an EVE character and returns
-        the result.
-      tags:
-      - Application - ESI
-    post:
-      operationId: esiPostV2
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The ESI compatibility date. If omitted, the date that Neucore\
-          \ uses for all other purposes is used by default."
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - description: The ESI path and query string (without the datasource parameter).
-        explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - description: The EVE character ID those token should be used from the default
-          login to make the ESI request. Optionally followed by a colon and the name
-          of an EVE login to use an alternative ESI token.
-        explode: true
-        in: query
-        name: datasource
-        required: false
-        schema:
-          type: string
-        style: form
-      requestBody:
-        content:
-          text/plain:
-            schema:
-              type: string
-        description: JSON encoded data.
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "The data from ESI.<br> Please note that the JSON schema type\
-            \ can be an object, array or number etc., unfortunately, there is no way\
-            \ to document this."
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: Not modified
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Bad request, see reason phrase and/or body for more."
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Unauthorized
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Forbidden
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Error limited
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "An ESI limit was reached, see body for details. The minimum\
-            \ of seconds to try again."
-          headers:
-            Retry-After:
-              description: Delay in seconds.
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Internal server error
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Service unavailable
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Gateway timeout
-      security:
-      - BearerAuth: []
-      summary: "Same as GET /app/v2/esi, but for POST requests."
-      tags:
-      - Application - ESI
   /app/v1/show:
     get:
       description: "Needs role: app"
@@ -1328,6 +712,622 @@ paths:
       - BearerAuth: []
       summary: Returns an access token for a character and EVE login that is valid
         for at least 60 seconds.
+      tags:
+      - Application - ESI
+  /app/v1/esi:
+    get:
+      deprecated: true
+      operationId: esiV1
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Too many errors, see reason phrase for more."
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: See GET /app/v2/esi. The only difference are the return values in case
+        of errors.
+      tags:
+      - Application - ESI
+    post:
+      deprecated: true
+      operationId: esiPostV1
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+        description: ""
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Too many errors, see reason phrase for more."
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: See POST /app/v2/esi. The only difference are the return values in
+        case of errors.
+      tags:
+      - Application - ESI
+  /app/v2/esi:
+    get:
+      description: "Needs role: app-esi-proxy<br>Either the header 'Neucore-EveCharacter'\
+        \ and optionally 'Neucore-EveLogin' or the query parameter 'datasource' is\
+        \ required.<br> Public ESI routes are not allowed.<br>The following headers\
+        \ from ESI are passed through to the response if they exist: Content-Type,\
+        \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
+        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
+        \ X-Pages, X-Compatibility-Date, Warning. <br>The HTTP status code from ESI\
+        \ is also passed through, so there may be more than the documented ones.<br>The\
+        \ ESI path and query parameters can alternatively be appended to the path\
+        \ of this endpoint, this allows using OpenAPI clients generated for the EVE\
+        \ API (ESI), see doc/api-examples for more."
+      operationId: esiV2
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Bad request, see reason phrase and/or body for more."
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Forbidden
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Error limited
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "An ESI limit was reached, see body for details. The minimum\
+            \ of seconds to try again."
+          headers:
+            Retry-After:
+              description: Delay in seconds.
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Internal server error
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Service unavailable
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Gateway timeout
+      security:
+      - BearerAuth: []
+      summary: Makes an ESI GET request on behalf on an EVE character and returns
+        the result.
+      tags:
+      - Application - ESI
+    post:
+      operationId: esiPostV2
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+        description: JSON encoded data.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Bad request, see reason phrase and/or body for more."
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Forbidden
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Error limited
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "An ESI limit was reached, see body for details. The minimum\
+            \ of seconds to try again."
+          headers:
+            Retry-After:
+              description: Delay in seconds.
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Internal server error
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Service unavailable
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Gateway timeout
+      security:
+      - BearerAuth: []
+      summary: "Same as GET /app/v2/esi, but for POST requests."
       tags:
       - Application - ESI
   /app/v1/groups/{cid}:
@@ -2145,6 +2145,23 @@ components:
             type: string
       description: Gateway timeout
   schemas:
+    PlayerWithCharacterId:
+      example:
+        id: 0
+        name: name
+        characterId: 6
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        characterId:
+          type: integer
+      required:
+      - characterId
+      - id
+      - name
+      type: object
     EsiTokenData:
       example:
         lastChecked: lastChecked
@@ -2194,23 +2211,6 @@ components:
       - scopes
       - token
       type: object
-    PlayerWithCharacterId:
-      example:
-        id: 0
-        name: name
-        characterId: 6
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        characterId:
-          type: integer
-      required:
-      - characterId
-      - id
-      - name
-      type: object
     CharacterGroups:
       example:
         character:
@@ -2218,8 +2218,8 @@ components:
           validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
           id: 0
-          name: name
-          main: true
+          name: ""
+          main: false
           esiTokens:
           - eveLoginId: 6
             characterId: 1
@@ -2254,52 +2254,52 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           characterNameChanges:
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
         groups:
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         deactivated: "no"
       properties:
@@ -2320,145 +2320,6 @@ components:
       - character
       - deactivated
       - groups
-      type: object
-    PluginConfigurationDatabase:
-      description: |-
-        Plugin configuration stored in database.
-
-        API: The required properties are necessary for the service page where users register their account. The rest
-        is necessary for the admin page.
-      properties:
-        directoryName:
-          description: |-
-            Directory where the plugin.yml file is stored.
-
-            Only from database but always set when the data from the file is read.
-          type: string
-        URLs:
-          items:
-            $ref: "#/components/schemas/PluginConfigurationURL"
-          type: array
-        textTop:
-          type: string
-        textAccount:
-          type: string
-        textRegister:
-          type: string
-        textPending:
-          type: string
-        configurationData:
-          type: string
-        active:
-          description: |-
-            Inactive plugins are neither updated by the cron job nor displayed to the user.
-
-            From admin UI.
-          type: boolean
-        requiredGroups:
-          description: From admin UI.
-          items:
-            type: integer
-          type: array
-      required:
-      - URLs
-      - configurationData
-      - textAccount
-      - textPending
-      - textRegister
-      - textTop
-      type: object
-    PluginConfigurationFile:
-      description: |-
-        Plugin configuration from YAML file.
-
-        API: The required properties are necessary for the service page where users register their account. The rest
-        is necessary for the admin page.
-      properties:
-        directoryName:
-          description: |-
-            Directory where the plugin.yml file is stored.
-
-            Only from database but always set when the data from the file is read.
-          type: string
-        URLs:
-          items:
-            $ref: "#/components/schemas/PluginConfigurationURL"
-          type: array
-        textTop:
-          type: string
-        textAccount:
-          type: string
-        textRegister:
-          type: string
-        textPending:
-          type: string
-        configurationData:
-          type: string
-        name:
-          type: string
-        types:
-          description: Not part of the file but will be set when the plugin implementation
-            is loaded.
-          items:
-            enum:
-            - general
-            - service
-            type: string
-          type: array
-        oneAccount:
-          type: boolean
-        properties:
-          items:
-            enum:
-            - username
-            - password
-            - email
-            - status
-            - name
-            type: string
-          type: array
-        showPassword:
-          type: boolean
-        actions:
-          items:
-            enum:
-            - update-account
-            - reset-password
-            type: string
-          type: array
-      required:
-      - actions
-      - properties
-      type: object
-    PluginConfigurationURL:
-      properties:
-        url:
-          description: "placeholders: {plugin_id}, {username}, {password}, {email}"
-          type: string
-        title:
-          type: string
-        target:
-          type: string
-      required:
-      - target
-      - title
-      - url
-      type: object
-    SearchResult:
-      properties:
-        characterId:
-          type: integer
-        characterName:
-          type: string
-        playerId:
-          type: integer
-        playerName:
-          type: string
-      required:
-      - characterId
-      - characterName
-      - playerId
-      - playerName
       type: object
     ServiceAccount:
       example:
@@ -2513,15 +2374,15 @@ components:
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
       properties:
         id:
@@ -2559,28 +2420,28 @@ components:
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         eveLogins:
         - id: 1
-          name: name
-          description: description
-          esiScopes: esiScopes
+          name: ""
+          description: ""
+          esiScopes: ""
           eveRoles:
           - eveRoles
           - eveRoles
         - id: 1
-          name: name
-          description: description
-          esiScopes: esiScopes
+          name: ""
+          description: ""
+          esiScopes: ""
           eveRoles:
           - eveRoles
           - eveRoles
@@ -2597,33 +2458,33 @@ components:
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
           groups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-          autoAllowlist: true
+          autoAllowlist: false
         - id: 5
           name: name
           ticker: ticker
@@ -2636,47 +2497,47 @@ components:
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
           groups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-          autoAllowlist: true
+          autoAllowlist: false
         accessGroups:
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
       properties:
         id:
@@ -2717,13 +2578,14 @@ components:
       - name
       type: object
     Character:
+      description: An EVE character.
       example:
         validToken: true
         validTokenTime: 2000-01-23T04:56:07.000+00:00
         tokenLastChecked: 2000-01-23T04:56:07.000+00:00
         id: 0
-        name: name
-        main: true
+        name: ""
+        main: false
         esiTokens:
         - eveLoginId: 6
           characterId: 1
@@ -2758,37 +2620,37 @@ components:
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
           groups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-          autoAllowlist: true
+          autoAllowlist: false
         characterNameChanges:
-        - oldName: oldName
+        - oldName: ""
           changeDate: 2000-01-23T04:56:07.000+00:00
-        - oldName: oldName
+        - oldName: ""
           changeDate: 2000-01-23T04:56:07.000+00:00
       properties:
         validToken:
@@ -2814,9 +2676,11 @@ components:
           nullable: true
           type: integer
         name:
+          default: ""
           description: EVE character name.
           type: string
         main:
+          default: false
           type: boolean
         esiTokens:
           description: "ESI tokens of the character (API: not included by default)."
@@ -2846,10 +2710,11 @@ components:
     CharacterNameChange:
       description: A previous character name.
       example:
-        oldName: oldName
+        oldName: ""
         changeDate: 2000-01-23T04:56:07.000+00:00
       properties:
         oldName:
+          default: ""
           type: string
         changeDate:
           format: date-time
@@ -2874,33 +2739,33 @@ components:
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
         groups:
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-        autoAllowlist: true
+        autoAllowlist: false
       properties:
         id:
           description: EVE corporation ID.
@@ -2929,6 +2794,7 @@ components:
           nullable: true
           type: string
         autoAllowlist:
+          default: false
           description: "True if this corporation was automatically placed on the allowlist\
             \ of a watchlist (API: not included by default)."
           type: boolean
@@ -2962,7 +2828,7 @@ components:
           corporationName: corporationName
           allianceName: allianceName
           id: 5
-          name: name
+          name: ""
           status: standard
           roles:
           - app
@@ -2972,8 +2838,8 @@ components:
             validTokenTime: 2000-01-23T04:56:07.000+00:00
             tokenLastChecked: 2000-01-23T04:56:07.000+00:00
             id: 0
-            name: name
-            main: true
+            name: ""
+            main: false
             esiTokens:
             - eveLoginId: 6
               characterId: 1
@@ -3008,44 +2874,44 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             characterNameChanges:
-            - oldName: oldName
+            - oldName: ""
               changeDate: 2000-01-23T04:56:07.000+00:00
-            - oldName: oldName
+            - oldName: ""
               changeDate: 2000-01-23T04:56:07.000+00:00
           - validToken: true
             validTokenTime: 2000-01-23T04:56:07.000+00:00
             tokenLastChecked: 2000-01-23T04:56:07.000+00:00
             id: 0
-            name: name
-            main: true
+            name: ""
+            main: false
             esiTokens:
             - eveLoginId: 6
               characterId: 1
@@ -3080,67 +2946,67 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             characterNameChanges:
-            - oldName: oldName
+            - oldName: ""
               changeDate: 2000-01-23T04:56:07.000+00:00
-            - oldName: oldName
+            - oldName: ""
               changeDate: 2000-01-23T04:56:07.000+00:00
           groups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           managerGroups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           managerApps:
           - id: 0
@@ -3153,28 +3019,28 @@ components:
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             eveLogins:
             - id: 1
-              name: name
-              description: description
-              esiScopes: esiScopes
+              name: ""
+              description: ""
+              esiScopes: ""
               eveRoles:
               - eveRoles
               - eveRoles
             - id: 1
-              name: name
-              description: description
-              esiScopes: esiScopes
+              name: ""
+              description: ""
+              esiScopes: ""
               eveRoles:
               - eveRoles
               - eveRoles
@@ -3191,33 +3057,33 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             - id: 5
               name: name
               ticker: ticker
@@ -3230,47 +3096,47 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             accessGroups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
           - id: 0
             name: name
@@ -3282,28 +3148,28 @@ components:
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             eveLogins:
             - id: 1
-              name: name
-              description: description
-              esiScopes: esiScopes
+              name: ""
+              description: ""
+              esiScopes: ""
               eveRoles:
               - eveRoles
               - eveRoles
             - id: 1
-              name: name
-              description: description
-              esiScopes: esiScopes
+              name: ""
+              description: ""
+              esiScopes: ""
               eveRoles:
               - eveRoles
               - eveRoles
@@ -3320,33 +3186,33 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             - id: 5
               name: name
               ticker: ticker
@@ -3359,47 +3225,47 @@ components:
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
                 - id: 6
                   name: name
                   description: description
                   visibility: private
-                  autoAccept: true
-                  isDefault: true
+                  autoAccept: false
+                  isDefault: false
                   isAutoManaged: true
               groups:
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-              autoAllowlist: true
+              autoAllowlist: false
             accessGroups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
           removedCharacters:
           - newPlayerId: 2
@@ -3452,8 +3318,8 @@ components:
           validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
           id: 0
-          name: name
-          main: true
+          name: ""
+          main: false
           esiTokens:
           - eveLoginId: 6
             characterId: 1
@@ -3488,37 +3354,37 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           characterNameChanges:
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
         missingCharacterMailSentDate: 2000-01-23T04:56:07.000+00:00
         missingCharacterMailSentResult: missingCharacterMailSentResult
@@ -3563,6 +3429,7 @@ components:
           nullable: true
           type: string
         missingCharacterMailSentNumber:
+          default: 0
           description: "Number of mails sent, is reset when the character is added."
           type: integer
       required:
@@ -3674,9 +3541,9 @@ components:
     EveLogin:
       example:
         id: 1
-        name: name
-        description: description
-        esiScopes: esiScopes
+        name: ""
+        description: ""
+        esiScopes: ""
         eveRoles:
         - eveRoles
         - eveRoles
@@ -3685,15 +3552,18 @@ components:
           nullable: true
           type: integer
         name:
+          default: ""
           description: Names starting with 'core.' are reserved for internal use.
           maxLength: 20
           nullable: false
           pattern: "^[-._a-zA-Z0-9]+$"
           type: string
         description:
+          default: ""
           maxLength: 1024
           type: string
         esiScopes:
+          default: ""
           maxLength: 8192
           type: string
         eveRoles:
@@ -3714,8 +3584,8 @@ components:
         name: name
         description: description
         visibility: private
-        autoAccept: true
-        isDefault: true
+        autoAccept: false
+        isDefault: false
         isAutoManaged: true
       properties:
         id:
@@ -3733,13 +3603,16 @@ components:
           nullable: true
           type: string
         visibility:
+          default: private
           enum:
           - private
           - public
           type: string
         autoAccept:
+          default: false
           type: boolean
         isDefault:
+          default: false
           type: boolean
         isAutoManaged:
           description: "API: The value of this property is not always set."
@@ -3748,33 +3621,6 @@ components:
       required:
       - id
       - name
-      type: object
-    GroupApplication:
-      description: The player property contains only id and name.
-      properties:
-        id:
-          nullable: true
-          type: integer
-        player:
-          $ref: "#/components/schemas/Player"
-        group:
-          $ref: "#/components/schemas/Group"
-        created:
-          format: date-time
-          nullable: true
-          type: string
-        status:
-          description: Group application status.
-          enum:
-          - pending
-          - accepted
-          - denied
-          type: string
-      required:
-      - created
-      - group
-      - id
-      - player
       type: object
     Player:
       example:
@@ -3798,7 +3644,7 @@ components:
         corporationName: corporationName
         allianceName: allianceName
         id: 5
-        name: name
+        name: ""
         status: standard
         roles:
         - app
@@ -3808,8 +3654,8 @@ components:
           validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
           id: 0
-          name: name
-          main: true
+          name: ""
+          main: false
           esiTokens:
           - eveLoginId: 6
             characterId: 1
@@ -3844,44 +3690,44 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           characterNameChanges:
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
         - validToken: true
           validTokenTime: 2000-01-23T04:56:07.000+00:00
           tokenLastChecked: 2000-01-23T04:56:07.000+00:00
           id: 0
-          name: name
-          main: true
+          name: ""
+          main: false
           esiTokens:
           - eveLoginId: 6
             characterId: 1
@@ -3916,67 +3762,67 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           characterNameChanges:
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
-          - oldName: oldName
+          - oldName: ""
             changeDate: 2000-01-23T04:56:07.000+00:00
         groups:
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         managerGroups:
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         - id: 6
           name: name
           description: description
           visibility: private
-          autoAccept: true
-          isDefault: true
+          autoAccept: false
+          isDefault: false
           isAutoManaged: true
         managerApps:
         - id: 0
@@ -3989,28 +3835,28 @@ components:
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           eveLogins:
           - id: 1
-            name: name
-            description: description
-            esiScopes: esiScopes
+            name: ""
+            description: ""
+            esiScopes: ""
             eveRoles:
             - eveRoles
             - eveRoles
           - id: 1
-            name: name
-            description: description
-            esiScopes: esiScopes
+            name: ""
+            description: ""
+            esiScopes: ""
             eveRoles:
             - eveRoles
             - eveRoles
@@ -4027,33 +3873,33 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           - id: 5
             name: name
             ticker: ticker
@@ -4066,47 +3912,47 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           accessGroups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
         - id: 0
           name: name
@@ -4118,28 +3964,28 @@ components:
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           eveLogins:
           - id: 1
-            name: name
-            description: description
-            esiScopes: esiScopes
+            name: ""
+            description: ""
+            esiScopes: ""
             eveRoles:
             - eveRoles
             - eveRoles
           - id: 1
-            name: name
-            description: description
-            esiScopes: esiScopes
+            name: ""
+            description: ""
+            esiScopes: ""
             eveRoles:
             - eveRoles
             - eveRoles
@@ -4156,33 +4002,33 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           - id: 5
             name: name
             ticker: ticker
@@ -4195,47 +4041,47 @@ components:
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
               - id: 6
                 name: name
                 description: description
                 visibility: private
-                autoAccept: true
-                isDefault: true
+                autoAccept: false
+                isDefault: false
                 isAutoManaged: true
             groups:
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             - id: 6
               name: name
               description: description
               visibility: private
-              autoAccept: true
-              isDefault: true
+              autoAccept: false
+              isDefault: false
               isAutoManaged: true
             trackingLastUpdate: 2000-01-23T04:56:07.000+00:00
-            autoAllowlist: true
+            autoAllowlist: false
           accessGroups:
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
           - id: 6
             name: name
             description: description
             visibility: private
-            autoAccept: true
-            isDefault: true
+            autoAccept: false
+            isDefault: false
             isAutoManaged: true
         removedCharacters:
         - newPlayerId: 2
@@ -4293,6 +4139,7 @@ components:
           nullable: true
           type: integer
         name:
+          default: ""
           description: |-
             A name for the player.
 
@@ -4300,6 +4147,7 @@ components:
             character, if there isn't one at the moment.
           type: string
         status:
+          default: standard
           description: Player account status.
           enum:
           - standard
@@ -4341,21 +4189,6 @@ components:
           items:
             $ref: "#/components/schemas/RemovedCharacter"
           type: array
-      required:
-      - id
-      - name
-      type: object
-    Plugin:
-      properties:
-        id:
-          nullable: true
-          type: integer
-        name:
-          type: string
-        configurationDatabase:
-          $ref: "#/components/schemas/PluginConfigurationDatabase"
-        configurationFile:
-          $ref: "#/components/schemas/PluginConfigurationFile"
       required:
       - id
       - name
@@ -4446,127 +4279,6 @@ components:
       - watchlist-manager
       - watchlist-admin
       type: string
-    SystemVariable:
-      description: |-
-        A system settings variable.
-
-        This is also used as a storage for Storage\Variables with the prefix "__storage__" if APCu is not available.
-      properties:
-        name:
-          description: Variable name.
-          maxLength: 255
-          type: string
-        value:
-          description: Variable value.
-          nullable: true
-          type: string
-      required:
-      - name
-      - value
-      type: object
-    Watchlist:
-      properties:
-        id:
-          nullable: true
-          type: integer
-        name:
-          nullable: true
-          type: string
-        lockWatchlistSettings:
-          type: boolean
-      required:
-      - id
-      - name
-      type: object
-    TotalMonthlyAppRequests:
-      properties:
-        requests:
-          type: integer
-        year:
-          type: integer
-        month:
-          type: integer
-      required:
-      - month
-      - requests
-      - year
-      type: object
-    MonthlyAppRequests:
-      properties:
-        app_id:
-          type: integer
-        app_name:
-          type: string
-        requests:
-          type: integer
-        year:
-          type: integer
-        month:
-          type: integer
-      required:
-      - app_id
-      - app_name
-      - month
-      - requests
-      - year
-      type: object
-    TotalDailyAppRequests:
-      properties:
-        requests:
-          type: integer
-        year:
-          type: integer
-        month:
-          type: integer
-        day_of_month:
-          type: integer
-      required:
-      - day_of_month
-      - month
-      - requests
-      - year
-      type: object
-    HourlyAppRequests:
-      properties:
-        app_id:
-          type: integer
-        app_name:
-          type: string
-        requests:
-          type: integer
-        year:
-          type: integer
-        month:
-          type: integer
-        day_of_month:
-          type: integer
-        hour:
-          type: integer
-      required:
-      - app_id
-      - app_name
-      - day_of_month
-      - hour
-      - month
-      - requests
-      - year
-      type: object
-    PlayerLoginStatistics:
-      properties:
-        unique_logins:
-          type: integer
-        total_logins:
-          type: integer
-        year:
-          type: integer
-        month:
-          type: integer
-      required:
-      - month
-      - total_logins
-      - unique_logins
-      - year
-      type: object
   securitySchemes:
     BearerAuth:
       description: The API key is a base64-encoded string containing the app ID and

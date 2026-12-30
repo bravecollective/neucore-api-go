@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Id** | **NullableInt32** | Group ID. | 
 **Name** | **NullableString** | A unique group name (can be changed). | 
 **Description** | Pointer to **NullableString** |  | [optional] 
-**Visibility** | Pointer to **string** |  | [optional] 
-**AutoAccept** | Pointer to **bool** |  | [optional] 
-**IsDefault** | Pointer to **bool** |  | [optional] 
+**Visibility** | Pointer to **string** |  | [optional] [default to "private"]
+**AutoAccept** | Pointer to **bool** |  | [optional] [default to false]
+**IsDefault** | Pointer to **bool** |  | [optional] [default to false]
 **IsAutoManaged** | Pointer to **NullableBool** | API: The value of this property is not always set. | [optional] 
 
 ## Methods

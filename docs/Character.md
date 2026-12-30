@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **ValidTokenTime** | Pointer to **NullableTime** | Date and time when the valid token property of the default token was last changed. | [optional] 
 **TokenLastChecked** | Pointer to **NullableTime** | Date and time when the default token was last checked. | [optional] 
 **Id** | **NullableInt64** | EVE character ID. | 
-**Name** | **string** | EVE character name. | 
-**Main** | Pointer to **bool** |  | [optional] 
+**Name** | **string** | EVE character name. | [default to ""]
+**Main** | Pointer to **bool** |  | [optional] [default to false]
 **EsiTokens** | Pointer to [**[]EsiToken**](EsiToken.md) | ESI tokens of the character (API: not included by default). | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] 
 **LastUpdate** | Pointer to **NullableTime** | Last ESI update. | [optional] 
