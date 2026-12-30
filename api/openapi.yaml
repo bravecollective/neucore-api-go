@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: Client library of Neucore API
   title: Neucore API
-  version: 3.5.0
+  version: 3.6.0
 servers:
 - url: https://localhost/api
 tags:
@@ -14,6 +14,622 @@ tags:
 - name: Application - MCP
 - name: Application - Tracking
 paths:
+  /app/v1/esi:
+    get:
+      deprecated: true
+      operationId: esiV1
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Too many errors, see reason phrase for more."
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: See GET /app/v2/esi. The only difference are the return values in case
+        of errors.
+      tags:
+      - Application - ESI
+    post:
+      deprecated: true
+      operationId: esiPostV1
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+        description: ""
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Too many errors, see reason phrase for more."
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: See POST /app/v2/esi. The only difference are the return values in
+        case of errors.
+      tags:
+      - Application - ESI
+  /app/v2/esi:
+    get:
+      description: "Needs role: app-esi-proxy<br>Either the header 'Neucore-EveCharacter'\
+        \ and optionally 'Neucore-EveLogin' or the query parameter 'datasource' is\
+        \ required.<br> Public ESI routes are not allowed.<br>The following headers\
+        \ from ESI are passed through to the response if they exist: Content-Type,\
+        \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
+        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
+        \ X-Pages, X-Compatibility-Date, Warning. <br>The HTTP status code from ESI\
+        \ is also passed through, so there may be more than the documented ones.<br>The\
+        \ ESI path and query parameters can alternatively be appended to the path\
+        \ of this endpoint, this allows using OpenAPI clients generated for the EVE\
+        \ API (ESI), see doc/api-examples for more."
+      operationId: esiV2
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Bad request, see reason phrase and/or body for more."
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Forbidden
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Error limited
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "An ESI limit was reached, see body for details. The minimum\
+            \ of seconds to try again."
+          headers:
+            Retry-After:
+              description: Delay in seconds.
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Internal server error
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Service unavailable
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Gateway timeout
+      security:
+      - BearerAuth: []
+      summary: Makes an ESI GET request on behalf on an EVE character and returns
+        the result.
+      tags:
+      - Application - ESI
+    post:
+      operationId: esiPostV2
+      parameters:
+      - description: The EVE character ID those token should be used. Has priority
+          over the query parameter 'datasource'
+        explode: false
+        in: header
+        name: Neucore-EveCharacter
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The EVE login name from which the token should be used, defaults\
+          \ to core.default."
+        explode: false
+        in: header
+        name: Neucore-EveLogin
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "The ESI compatibility date. If omitted, the date that Neucore\
+          \ uses for all other purposes is used by default."
+        explode: false
+        in: header
+        name: X-Compatibility-Date
+        required: false
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          enum:
+          - en
+          - de
+          - fr
+          - ja
+          - ru
+          - zh
+          - ko
+          - es
+          type: string
+        style: simple
+      - description: The ESI path and query string (without the datasource parameter).
+        explode: true
+        in: query
+        name: esi-path-query
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The EVE character ID those token should be used from the default
+          login to make the ESI request. Optionally followed by a colon and the name
+          of an EVE login to use an alternative ESI token.
+        explode: true
+        in: query
+        name: datasource
+        required: false
+        schema:
+          type: string
+        style: form
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+        description: JSON encoded data.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "The data from ESI.<br> Please note that the JSON schema type\
+            \ can be an object, array or number etc., unfortunately, there is no way\
+            \ to document this."
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "304":
+          description: Not modified
+          headers:
+            Expires:
+              description: RFC7231 formatted datetime string
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "Bad request, see reason phrase and/or body for more."
+        "401":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Forbidden
+        "420":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Error limited
+        "429":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: "An ESI limit was reached, see body for details. The minimum\
+            \ of seconds to try again."
+          headers:
+            Retry-After:
+              description: Delay in seconds.
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Internal server error
+        "503":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Service unavailable
+        "504":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Gateway timeout
+      security:
+      - BearerAuth: []
+      summary: "Same as GET /app/v2/esi, but for POST requests."
+      tags:
+      - Application - ESI
   /app/v1/show:
     get:
       description: "Needs role: app"
@@ -714,545 +1330,6 @@ paths:
         for at least 60 seconds.
       tags:
       - Application - ESI
-  /app/v1/esi:
-    get:
-      deprecated: true
-      operationId: esiV1
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - explode: true
-        in: query
-        name: datasource
-        required: true
-        schema:
-          type: string
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Too many errors, see reason phrase for more."
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-      security:
-      - BearerAuth: []
-      summary: See GET /app/v2/esi. The only difference are the return values in case
-        of errors.
-      tags:
-      - Application - ESI
-    post:
-      deprecated: true
-      operationId: esiPostV1
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - explode: true
-        in: query
-        name: datasource
-        required: true
-        schema:
-          type: string
-        style: form
-      requestBody:
-        content:
-          text/plain:
-            schema:
-              type: string
-        description: ""
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Too many errors, see reason phrase for more."
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-      security:
-      - BearerAuth: []
-      summary: See POST /app/v2/esi. The only difference are the return values in
-        case of errors.
-      tags:
-      - Application - ESI
-  /app/v2/esi:
-    get:
-      description: "Needs role: app-esi-proxy<br>Either the header 'Neucore-EveCharacter'\
-        \ and optionally 'Neucore-EveLogin' or the query parameter 'datasource' is\
-        \ required.<br> Public ESI routes are not allowed.<br>The following headers\
-        \ from ESI are passed through to the response if they exist: Content-Type,\
-        \ Expires, X-Esi-Error-Limit-Remain, X-Esi-Error-Limit-Reset, X-Ratelimit-Group,\
-        \ X-Ratelimit-Limit, X-Ratelimit-Remaining, X-Ratelimit-Used, Retry-After,\
-        \ X-Pages, X-Compatibility-Date, Warning. <br>The HTTP status code from ESI\
-        \ is also passed through, so there may be more than the documented ones.<br>The\
-        \ ESI path and query parameters can alternatively be appended to the path\
-        \ of this endpoint, this allows using OpenAPI clients generated for the EVE\
-        \ API (ESI), see doc/api-examples for more."
-      operationId: esiV2
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: The ESI compatibility date.
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - description: The ESI path and query string (without the datasource parameter).
-        explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - description: The EVE character ID those token should be used from the default
-          login to make the ESI request. Optionally followed by a colon and the name
-          of an EVE login to use an alternative ESI token.
-        explode: true
-        in: query
-        name: datasource
-        required: false
-        schema:
-          type: string
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "The data from ESI.<br> Please note that the JSON schema type\
-            \ can be an object, array or number etc., unfortunately, there is no way\
-            \ to document this."
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: Not modified
-          headers:
-            Expires:
-              description: RFC7231 formatted datetime string
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "Bad request, see reason phrase and/or body for more."
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Unauthorized
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Forbidden
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Error limited
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: "An ESI limit was reached, see body for details. The minimum\
-            \ of seconds to try again."
-          headers:
-            Retry-After:
-              description: Delay in seconds.
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Internal server error
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Service unavailable
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: Gateway timeout
-      security:
-      - BearerAuth: []
-      summary: Makes an ESI GET request on behalf on an EVE character and returns
-        the result.
-      tags:
-      - Application - ESI
-    post:
-      operationId: esiPostV2
-      parameters:
-      - description: The EVE character ID those token should be used. Has priority
-          over the query parameter 'datasource'
-        explode: false
-        in: header
-        name: Neucore-EveCharacter
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: "The EVE login name from which the token should be used, defaults\
-          \ to core.default."
-        explode: false
-        in: header
-        name: Neucore-EveLogin
-        required: false
-        schema:
-          type: string
-        style: simple
-      - description: The ESI compatibility date.
-        explode: false
-        in: header
-        name: X-Compatibility-Date
-        required: false
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Accept-Language
-        required: false
-        schema:
-          enum:
-          - en
-          - de
-          - fr
-          - ja
-          - ru
-          - zh
-          - ko
-          - es
-          type: string
-        style: simple
-      - explode: true
-        in: query
-        name: esi-path-query
-        required: true
-        schema:
-          type: string
-        style: form
-      - explode: true
-        in: query
-        name: datasource
-        required: true
-        schema:
-          type: string
-        style: form
-      requestBody:
-        content:
-          text/plain:
-            schema:
-              type: string
-        description: JSON encoded data.
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "304":
-          description: ""
-          headers:
-            Expires:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "401":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "403":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "420":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "429":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-          headers:
-            Retry-After:
-              description: Delay in seconds.
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "500":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "503":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-        "504":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: ""
-      security:
-      - BearerAuth: []
-      summary: "Same as GET /app/v2/esi, but for POST requests."
-      tags:
-      - Application - ESI
   /app/v1/groups/{cid}:
     get:
       deprecated: true
@@ -1276,7 +1353,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1314,7 +1391,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1354,7 +1431,7 @@ paths:
                   $ref: "#/components/schemas/CharacterGroups"
                 type: array
           description: "List of characters (id, name and corporation properties only)\
-            \ with groups."
+            \ with groups (id and name properties only)."
         "400":
           description: Invalid body.
         "403":
@@ -1394,7 +1471,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1432,7 +1509,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1510,7 +1587,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1548,7 +1625,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "404":
@@ -1642,7 +1719,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/Group"
                 type: array
-          description: List of groups.
+          description: List of groups (id and name properties only).
         "403":
           description: Not authorized.
         "500":
@@ -1700,6 +1777,41 @@ paths:
       security:
       - BearerAuth: []
       summary: Returns the main character IDs from all group members.
+      tags:
+      - Application - Groups
+  /app/v1/group/{id}:
+    get:
+      description: "Needs role: app-groups."
+      operationId: groupV1
+      parameters:
+      - description: Group ID.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+          description: The group with all scalar properties (no collections).
+        "403":
+          description: Not authorized.
+        "404":
+          description: Group not found or app may not see it.
+        "500":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ""
+      security:
+      - BearerAuth: []
+      summary: Returns a single group with all properties.
       tags:
       - Application - Groups
   /app/v1/mcp:
@@ -1835,24 +1947,204 @@ paths:
       tags:
       - Application - Tracking
 components:
+  parameters:
+    esiCharacter:
+      description: The EVE character ID those token should be used. Has priority over
+        the query parameter 'datasource'
+      explode: false
+      in: header
+      name: Neucore-EveCharacter
+      required: false
+      schema:
+        type: string
+      style: simple
+    esiLogin:
+      description: "The EVE login name from which the token should be used, defaults\
+        \ to core.default."
+      explode: false
+      in: header
+      name: Neucore-EveLogin
+      required: false
+      schema:
+        type: string
+      style: simple
+    esiCompatibilityDate:
+      description: "The ESI compatibility date. If omitted, the date that Neucore\
+        \ uses for all other purposes is used by default."
+      explode: false
+      in: header
+      name: X-Compatibility-Date
+      required: false
+      schema:
+        type: string
+      style: simple
+    esiAcceptLanguage:
+      explode: false
+      in: header
+      name: Accept-Language
+      required: false
+      schema:
+        enum:
+        - en
+        - de
+        - fr
+        - ja
+        - ru
+        - zh
+        - ko
+        - es
+        type: string
+      style: simple
+    esiPathQuery:
+      description: The ESI path and query string (without the datasource parameter).
+      explode: true
+      in: query
+      name: esi-path-query
+      required: true
+      schema:
+        type: string
+      style: form
+    esiDatasource:
+      description: The EVE character ID those token should be used from the default
+        login to make the ESI request. Optionally followed by a colon and the name
+        of an EVE login to use an alternative ESI token.
+      explode: true
+      in: query
+      name: datasource
+      required: false
+      schema:
+        type: string
+      style: form
+  responses:
+    esiV1Response400:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response401:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response403:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response420:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response429:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: "Too many errors, see reason phrase for more."
+    esiV1Response500:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response503:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiV1Response504:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: ""
+    esiResponse200:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: "The data from ESI.<br> Please note that the JSON schema type can\
+        \ be an object, array or number etc., unfortunately, there is no way to document\
+        \ this."
+      headers:
+        Expires:
+          description: RFC7231 formatted datetime string
+          explode: false
+          schema:
+            type: string
+          style: simple
+    esiResponse304:
+      description: Not modified
+      headers:
+        Expires:
+          description: RFC7231 formatted datetime string
+          explode: false
+          schema:
+            type: string
+          style: simple
+    esiV2Response400:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: "Bad request, see reason phrase and/or body for more."
+    esiV2Response401:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Unauthorized
+    esiV2Response403:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Forbidden
+    esiV2Response420:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Error limited
+    esiV2Response429:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: "An ESI limit was reached, see body for details. The minimum of\
+        \ seconds to try again."
+      headers:
+        Retry-After:
+          description: Delay in seconds.
+          explode: false
+          schema:
+            type: string
+          style: simple
+    esiV2Response500:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Internal server error
+    esiV2Response503:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Service unavailable
+    esiV2Response504:
+      content:
+        application/json:
+          schema:
+            type: string
+      description: Gateway timeout
   schemas:
-    PlayerWithCharacterId:
-      example:
-        id: 0
-        name: name
-        characterId: 6
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        characterId:
-          type: integer
-      required:
-      - characterId
-      - id
-      - name
-      type: object
     EsiTokenData:
       example:
         lastChecked: lastChecked
@@ -1901,6 +2193,23 @@ components:
       - expires
       - scopes
       - token
+      type: object
+    PlayerWithCharacterId:
+      example:
+        id: 0
+        name: name
+        characterId: 6
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        characterId:
+          type: integer
+      required:
+      - characterId
+      - id
+      - name
       type: object
     CharacterGroups:
       example:

@@ -228,7 +228,7 @@ Name | Type | Description  | Notes
 
 ## EsiPostV1
 
-> string EsiPostV1(ctx).EsiPathQuery(esiPathQuery).Datasource(datasource).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).Execute()
+> string EsiPostV1(ctx).EsiPathQuery(esiPathQuery).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 
 See POST /app/v2/esi. The only difference are the return values in case of errors.
 
@@ -245,15 +245,17 @@ import (
 )
 
 func main() {
-	esiPathQuery := "esiPathQuery_example" // string | 
-	datasource := "datasource_example" // string | 
+	esiPathQuery := "esiPathQuery_example" // string | The ESI path and query string (without the datasource parameter).
 	body := "body_example" // string | 
 	neucoreEveCharacter := "neucoreEveCharacter_example" // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
 	neucoreEveLogin := "neucoreEveLogin_example" // string | The EVE login name from which the token should be used, defaults to core.default. (optional)
+	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
+	acceptLanguage := "acceptLanguage_example" // string |  (optional)
+	datasource := "datasource_example" // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationESIAPI.EsiPostV1(context.Background()).EsiPathQuery(esiPathQuery).Datasource(datasource).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).Execute()
+	resp, r, err := apiClient.ApplicationESIAPI.EsiPostV1(context.Background()).EsiPathQuery(esiPathQuery).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationESIAPI.EsiPostV1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -274,11 +276,13 @@ Other parameters are passed through a pointer to a apiEsiPostV1Request struct vi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esiPathQuery** | **string** |  | 
- **datasource** | **string** |  | 
+ **esiPathQuery** | **string** | The ESI path and query string (without the datasource parameter). | 
  **body** | **string** |  | 
  **neucoreEveCharacter** | **string** | The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | 
  **neucoreEveLogin** | **string** | The EVE login name from which the token should be used, defaults to core.default. | 
+ **xCompatibilityDate** | **string** | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | 
+ **acceptLanguage** | **string** |  | 
+ **datasource** | **string** | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | 
 
 ### Return type
 
@@ -300,7 +304,7 @@ Name | Type | Description  | Notes
 
 ## EsiPostV2
 
-> string EsiPostV2(ctx).EsiPathQuery(esiPathQuery).Datasource(datasource).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Execute()
+> string EsiPostV2(ctx).EsiPathQuery(esiPathQuery).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 
 Same as GET /app/v2/esi, but for POST requests.
 
@@ -317,17 +321,17 @@ import (
 )
 
 func main() {
-	esiPathQuery := "esiPathQuery_example" // string | 
-	datasource := "datasource_example" // string | 
+	esiPathQuery := "esiPathQuery_example" // string | The ESI path and query string (without the datasource parameter).
 	body := "body_example" // string | JSON encoded data.
 	neucoreEveCharacter := "neucoreEveCharacter_example" // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
 	neucoreEveLogin := "neucoreEveLogin_example" // string | The EVE login name from which the token should be used, defaults to core.default. (optional)
-	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. (optional)
+	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
 	acceptLanguage := "acceptLanguage_example" // string |  (optional)
+	datasource := "datasource_example" // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationESIAPI.EsiPostV2(context.Background()).EsiPathQuery(esiPathQuery).Datasource(datasource).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Execute()
+	resp, r, err := apiClient.ApplicationESIAPI.EsiPostV2(context.Background()).EsiPathQuery(esiPathQuery).Body(body).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationESIAPI.EsiPostV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -348,13 +352,13 @@ Other parameters are passed through a pointer to a apiEsiPostV2Request struct vi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esiPathQuery** | **string** |  | 
- **datasource** | **string** |  | 
+ **esiPathQuery** | **string** | The ESI path and query string (without the datasource parameter). | 
  **body** | **string** | JSON encoded data. | 
  **neucoreEveCharacter** | **string** | The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | 
  **neucoreEveLogin** | **string** | The EVE login name from which the token should be used, defaults to core.default. | 
- **xCompatibilityDate** | **string** | The ESI compatibility date. | 
+ **xCompatibilityDate** | **string** | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | 
  **acceptLanguage** | **string** |  | 
+ **datasource** | **string** | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | 
 
 ### Return type
 
@@ -376,7 +380,7 @@ Name | Type | Description  | Notes
 
 ## EsiV1
 
-> string EsiV1(ctx).EsiPathQuery(esiPathQuery).Datasource(datasource).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).Execute()
+> string EsiV1(ctx).EsiPathQuery(esiPathQuery).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 
 See GET /app/v2/esi. The only difference are the return values in case of errors.
 
@@ -393,14 +397,16 @@ import (
 )
 
 func main() {
-	esiPathQuery := "esiPathQuery_example" // string | 
-	datasource := "datasource_example" // string | 
+	esiPathQuery := "esiPathQuery_example" // string | The ESI path and query string (without the datasource parameter).
 	neucoreEveCharacter := "neucoreEveCharacter_example" // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
 	neucoreEveLogin := "neucoreEveLogin_example" // string | The EVE login name from which the token should be used, defaults to core.default. (optional)
+	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
+	acceptLanguage := "acceptLanguage_example" // string |  (optional)
+	datasource := "datasource_example" // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationESIAPI.EsiV1(context.Background()).EsiPathQuery(esiPathQuery).Datasource(datasource).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).Execute()
+	resp, r, err := apiClient.ApplicationESIAPI.EsiV1(context.Background()).EsiPathQuery(esiPathQuery).NeucoreEveCharacter(neucoreEveCharacter).NeucoreEveLogin(neucoreEveLogin).XCompatibilityDate(xCompatibilityDate).AcceptLanguage(acceptLanguage).Datasource(datasource).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationESIAPI.EsiV1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -421,10 +427,12 @@ Other parameters are passed through a pointer to a apiEsiV1Request struct via th
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esiPathQuery** | **string** |  | 
- **datasource** | **string** |  | 
+ **esiPathQuery** | **string** | The ESI path and query string (without the datasource parameter). | 
  **neucoreEveCharacter** | **string** | The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | 
  **neucoreEveLogin** | **string** | The EVE login name from which the token should be used, defaults to core.default. | 
+ **xCompatibilityDate** | **string** | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | 
+ **acceptLanguage** | **string** |  | 
+ **datasource** | **string** | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | 
 
 ### Return type
 
@@ -468,7 +476,7 @@ func main() {
 	esiPathQuery := "esiPathQuery_example" // string | The ESI path and query string (without the datasource parameter).
 	neucoreEveCharacter := "neucoreEveCharacter_example" // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
 	neucoreEveLogin := "neucoreEveLogin_example" // string | The EVE login name from which the token should be used, defaults to core.default. (optional)
-	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. (optional)
+	xCompatibilityDate := "xCompatibilityDate_example" // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
 	acceptLanguage := "acceptLanguage_example" // string |  (optional)
 	datasource := "datasource_example" // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
@@ -498,7 +506,7 @@ Name | Type | Description  | Notes
  **esiPathQuery** | **string** | The ESI path and query string (without the datasource parameter). | 
  **neucoreEveCharacter** | **string** | The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | 
  **neucoreEveLogin** | **string** | The EVE login name from which the token should be used, defaults to core.default. | 
- **xCompatibilityDate** | **string** | The ESI compatibility date. | 
+ **xCompatibilityDate** | **string** | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | 
  **acceptLanguage** | **string** |  | 
  **datasource** | **string** | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | 
 

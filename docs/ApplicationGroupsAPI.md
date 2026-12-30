@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**CorpGroupsV1**](ApplicationGroupsAPI.md#CorpGroupsV1) | **Get** /app/v1/corp-groups/{cid} | Return groups of the corporation.
 [**CorpGroupsV2**](ApplicationGroupsAPI.md#CorpGroupsV2) | **Get** /app/v2/corp-groups/{cid} | Return groups of the corporation.
 [**GroupMembersV1**](ApplicationGroupsAPI.md#GroupMembersV1) | **Get** /app/v1/group-members/{groupId} | Returns the main character IDs from all group members.
+[**GroupV1**](ApplicationGroupsAPI.md#GroupV1) | **Get** /app/v1/group/{id} | Returns a single group with all properties.
 [**GroupsBulkV1**](ApplicationGroupsAPI.md#GroupsBulkV1) | **Post** /app/v1/groups | Return groups of multiple players, identified by one of their character IDs.
 [**GroupsV1**](ApplicationGroupsAPI.md#GroupsV1) | **Get** /app/v1/groups/{cid} | Return groups of the character&#39;s player account.
 [**GroupsV2**](ApplicationGroupsAPI.md#GroupsV2) | **Get** /app/v2/groups/{cid} | Return groups of the character&#39;s player account.
@@ -487,6 +488,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 **[]int32**
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GroupV1
+
+> Group GroupV1(ctx, id).Execute()
+
+Returns a single group with all properties.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/bravecollective/neucore-api-go"
+)
+
+func main() {
+	id := int32(56) // int32 | Group ID.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationGroupsAPI.GroupV1(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationGroupsAPI.GroupV1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GroupV1`: Group
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationGroupsAPI.GroupV1`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** | Group ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGroupV1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**Group**](Group.md)
 
 ### Authorization
 
